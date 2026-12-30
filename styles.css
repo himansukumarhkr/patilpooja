@@ -36,6 +36,8 @@ body {
   color: var(--ink);
   overflow-x: hidden;
   line-height: 1.6;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 main { flex: 1; position: relative; z-index: 2; }
