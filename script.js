@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  /* 1. Page Veil Transition (NO constellation canvas, NO click bursts) */
+  /* 1. Page Veil Transition */
   const veil = document.getElementById('page-veil');
   window.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('ready');
@@ -10,6 +10,166 @@
     });
     if (veil) setTimeout(() => veil.classList.add('done'), 90);
   });
+
+  /* 1b. Original Interactive Liquid Silk-Wave Ribbon Engine
+         (NO constellation dots, NO spark bursts, NO custom cursor circle) */
+  const silkCanvas = document.getElementById('silk-wave-canvas');
+  if (silkCanvas) {
+    const ctx = silkCanvas.getContext('2d');
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = 0, H = 0, dpr = 1;
+    const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, vx: 0, energy: 0 };
+    const waveCrests = []; // horizontal traveling crests inside the ribbons when clicked
+
+    const resizeSilk = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      silkCanvas.width = Math.round(W * dpr);
+      silkCanvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resizeSilk();
+    window.addEventListener('resize', resizeSilk);
+
+    window.addEventListener('pointermove', (e) => {
+      if (pointer.tx > -1000) {
+        pointer.vx = Math.max(-45, Math.min(45, e.clientX - pointer.tx));
+      }
+      pointer.tx = e.clientX;
+      pointer.ty = e.clientY;
+      pointer.energy = Math.min(1, pointer.energy + 0.14);
+    }, { passive: true });
+
+    window.addEventListener('pointerleave', () => {
+      pointer.tx = -9999;
+      pointer.ty = -9999;
+    });
+
+    // Clicking sends a silky horizontal harmonic crest across the ribbons (no burst particles!)
+    window.addEventListener('pointerdown', (e) => {
+      waveCrests.push({ x: e.clientX, y: e.clientY, age: 0, amp: 26 + Math.random() * 14 });
+      if (waveCrests.length > 5) waveCrests.shift();
+    }, { passive: true });
+
+    // 7 layered translucent silk ribbons spanning the bright viewport
+    const ribbons = [
+      { yFrac: 0.18, amp: 38, freq: 0.0024, speed: 0.00055, thick: 54, c0: 'rgba(37,99,235,0.16)', c1: 'rgba(124,58,237,0.14)', c2: 'rgba(14,165,233,0.12)', edge: 'rgba(37,99,235,0.34)', phase: 0.0 },
+      { yFrac: 0.28, amp: 46, freq: 0.0020, speed: -0.00048, thick: 44, c0: 'rgba(14,165,233,0.14)', c1: 'rgba(0,200,136,0.14)', c2: 'rgba(37,99,235,0.10)', edge: 'rgba(14,165,233,0.32)', phase: 1.3 },
+      { yFrac: 0.42, amp: 52, freq: 0.0026, speed: 0.00062, thick: 62, c0: 'rgba(124,58,237,0.13)', c1: 'rgba(255,46,147,0.12)', c2: 'rgba(37,99,235,0.12)', edge: 'rgba(124,58,237,0.30)', phase: 2.5 },
+      { yFrac: 0.56, amp: 42, freq: 0.0022, speed: -0.00058, thick: 48, c0: 'rgba(255,46,147,0.11)', c1: 'rgba(245,158,11,0.10)', c2: 'rgba(124,58,237,0.12)', edge: 'rgba(255,46,147,0.28)', phase: 3.8 },
+      { yFrac: 0.70, amp: 48, freq: 0.0025, speed: 0.00052, thick: 56, c0: 'rgba(0,200,136,0.14)', c1: 'rgba(14,165,233,0.13)', c2: 'rgba(37,99,235,0.11)', edge: 'rgba(0,200,136,0.34)', phase: 5.0 },
+      { yFrac: 0.84, amp: 36, freq: 0.0019, speed: -0.00044, thick: 68, c0: 'rgba(37,99,235,0.12)', c1: 'rgba(124,58,237,0.12)', c2: 'rgba(255,46,147,0.10)', edge: 'rgba(37,99,235,0.26)', phase: 6.1 },
+      { yFrac: 0.50, amp: 60, freq: 0.0017, speed: 0.00038, thick: 30, c0: 'rgba(255,255,255,0.52)', c1: 'rgba(224,231,255,0.40)', c2: 'rgba(252,231,243,0.45)', edge: 'rgba(255,255,255,0.85)', phase: 0.7 }
+    ];
+
+    const stepX = 28;
+    const renderSilk = (now) => {
+      ctx.clearRect(0, 0, W, H);
+
+      // Smooth pointer spring interpolation (no drawn circle anywhere!)
+      if (pointer.tx > -1000) {
+        if (pointer.x < -1000) { pointer.x = pointer.tx; pointer.y = pointer.ty; }
+        pointer.x += (pointer.tx - pointer.x) * 0.09;
+        pointer.y += (pointer.ty - pointer.y) * 0.09;
+      } else {
+        pointer.x = -9999;
+        pointer.y = -9999;
+      }
+      pointer.energy *= 0.94;
+      pointer.vx *= 0.9;
+
+      // Update traveling harmonic crests
+      for (let c = waveCrests.length - 1; c >= 0; c--) {
+        waveCrests[c].age += 1;
+        if (waveCrests[c].age > 110) waveCrests.splice(c, 1);
+      }
+
+      const t = reduceMotion ? 0 : now;
+
+      ribbons.forEach((rb) => {
+        const baseY = rb.yFrac * H;
+        const ptsTop = [];
+        const ptsBot = [];
+        const cols = Math.ceil(W / stepX) + 2;
+        const dynamicAmp = rb.amp * (1 + pointer.energy * 0.35);
+        const shiftX = t * rb.speed;
+
+        for (let i = 0; i < cols; i++) {
+          const x = i * stepX;
+          // Multi-harmonic liquid silk curve
+          let y = baseY
+            + Math.sin(x * rb.freq + shiftX + rb.phase) * dynamicAmp
+            + Math.sin(x * rb.freq * 1.9 - shiftX * 0.8 + rb.phase * 1.4) * (dynamicAmp * 0.32);
+
+          // Organic magnetic silk pull near pointer (zero visible cursor circle)
+          if (pointer.x > -1000) {
+            const dx = x - pointer.x;
+            const dy = baseY - pointer.y;
+            const distSq = dx * dx + dy * dy;
+            const radius = 260;
+            if (distSq < radius * radius) {
+              const influence = Math.pow(1 - Math.sqrt(distSq) / radius, 2);
+              const pullDir = dy >= 0 ? 1 : -1;
+              y += pullDir * influence * (46 + Math.abs(pointer.vx) * 0.65);
+            }
+          }
+
+          // Traveling harmonic ribbon crests triggered by clicks
+          for (let c = 0; c < waveCrests.length; c++) {
+            const wc = waveCrests[c];
+            const distFromOrigin = Math.abs(x - wc.x);
+            const waveFront = wc.age * 11;
+            const delta = distFromOrigin - waveFront;
+            const verticalFade = Math.max(0, 1 - Math.abs(baseY - wc.y) / (H * 0.55));
+            const envelope = Math.exp(-(delta * delta) / 9500) * Math.max(0, 1 - wc.age / 110) * verticalFade;
+            y += Math.sin(delta * 0.045) * wc.amp * envelope;
+          }
+
+          const thickness = rb.thick * (0.72 + 0.35 * Math.sin(x * 0.004 + shiftX * 0.7 + rb.phase));
+          ptsTop.push({ x, y: y - thickness * 0.5 });
+          ptsBot.push({ x, y: y + thickness * 0.5 });
+        }
+
+        // Smooth filled ribbon band
+        const grad = ctx.createLinearGradient(0, baseY - 60, W, baseY + 60);
+        grad.addColorStop(0, rb.c0);
+        grad.addColorStop(0.5, rb.c1);
+        grad.addColorStop(1, rb.c2);
+
+        ctx.beginPath();
+        ctx.moveTo(ptsTop[0].x, ptsTop[0].y);
+        for (let i = 1; i < ptsTop.length - 1; i++) {
+          const xc = (ptsTop[i].x + ptsTop[i + 1].x) * 0.5;
+          const yc = (ptsTop[i].y + ptsTop[i + 1].y) * 0.5;
+          ctx.quadraticCurveTo(ptsTop[i].x, ptsTop[i].y, xc, yc);
+        }
+        for (let i = ptsBot.length - 1; i > 0; i--) {
+          const xc = (ptsBot[i].x + ptsBot[i - 1].x) * 0.5;
+          const yc = (ptsBot[i].y + ptsBot[i - 1].y) * 0.5;
+          ctx.quadraticCurveTo(ptsBot[i].x, ptsBot[i].y, xc, yc);
+        }
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Crisp luminous top contour thread
+        ctx.beginPath();
+        ctx.moveTo(ptsTop[0].x, ptsTop[0].y);
+        for (let i = 1; i < ptsTop.length - 1; i++) {
+          const xc = (ptsTop[i].x + ptsTop[i + 1].x) * 0.5;
+          const yc = (ptsTop[i].y + ptsTop[i + 1].y) * 0.5;
+          ctx.quadraticCurveTo(ptsTop[i].x, ptsTop[i].y, xc, yc);
+        }
+        ctx.strokeStyle = rb.edge;
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+      });
+
+      if (!reduceMotion) requestAnimationFrame(renderSilk);
+    };
+    requestAnimationFrame(renderSilk);
+  }
 
   /* 2. Mobile Top-Bar Drawer */
   const menuBtn = document.getElementById('tb-menu-btn');

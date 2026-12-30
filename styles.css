@@ -40,51 +40,20 @@ body {
 
 main { flex: 1; position: relative; z-index: 2; }
 
-/* Original Daylight Sculptural Backdrop (NO constellation dots, NO click bursts) */
-.sculpt-bg {
+/* Original Interactive Liquid Silk-Wave Backdrop (NO constellation dots, NO click bursts, NO cursor circle) */
+#silk-wave-canvas {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 0;
-  overflow: hidden;
   background:
-    radial-gradient(60% 45% at 15% 10%, rgba(147, 197, 253, 0.32), transparent 70%),
-    radial-gradient(50% 45% at 88% 20%, rgba(221, 214, 254, 0.36), transparent 72%),
-    radial-gradient(55% 45% at 75% 92%, rgba(251, 207, 232, 0.34), transparent 70%),
-    radial-gradient(45% 40% at 18% 85%, rgba(167, 243, 208, 0.28), transparent 68%);
-}
-
-.sculpt-ribbon {
-  position: absolute;
-  width: 140%;
-  height: auto;
-  left: -20%;
-  opacity: 0.55;
-  animation: ribbonDrift 22s ease-in-out infinite alternate;
-}
-.sculpt-ribbon.top-r { top: -8%; }
-.sculpt-ribbon.bot-r { bottom: -10%; animation-direction: alternate-reverse; animation-duration: 28s; }
-
-@keyframes ribbonDrift {
-  0% { transform: translateX(-2%) rotate(-1.5deg) scale(1); }
-  100% { transform: translateX(3%) rotate(1.5deg) scale(1.04); }
-}
-
-.prism-orb-bg {
-  position: absolute;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.78);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(224, 231, 255, 0.14));
-  backdrop-filter: blur(6px);
-  animation: prismFloat 14s ease-in-out infinite;
-}
-.po-1 { width: 280px; height: 280px; top: 14%; right: -60px; }
-.po-2 { width: 190px; height: 190px; bottom: 16%; left: -45px; animation-delay: -5s; }
-.po-3 { width: 110px; height: 110px; top: 56%; right: 14%; animation-delay: -9s; }
-
-@keyframes prismFloat {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-24px) rotate(12deg); }
+    radial-gradient(62% 48% at 12% 8%, rgba(147, 197, 253, 0.28), transparent 72%),
+    radial-gradient(54% 48% at 90% 18%, rgba(221, 214, 254, 0.34), transparent 72%),
+    radial-gradient(58% 48% at 76% 92%, rgba(251, 207, 232, 0.32), transparent 72%),
+    radial-gradient(48% 42% at 16% 86%, rgba(167, 243, 208, 0.26), transparent 68%),
+    #f6f8ff;
 }
 
 /* Smooth Page Transition Veil */
