@@ -11,164 +11,333 @@
     if (veil) setTimeout(() => veil.classList.add('done'), 90);
   });
 
-  /* 1b. Original Interactive Liquid Silk-Wave Ribbon Engine
-         (NO constellation dots, NO spark bursts, NO custom cursor circle) */
-  const silkCanvas = document.getElementById('silk-wave-canvas');
-  if (silkCanvas) {
-    const ctx = silkCanvas.getContext('2d');
+  /* 1b. Interactive Global Payment-Flow Clearing Rail Engine
+         (Orthogonal metro/PCB clearing highways + live ISO 20022 & SWIFT packets;
+          NO constellation dots, NO click bursts, NO custom cursor circle) */
+  const flowCanvas = document.getElementById('payment-flow-canvas');
+  if (flowCanvas) {
+    const ctx = flowCanvas.getContext('2d');
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let W = 0, H = 0, dpr = 1;
-    const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, vx: 0, energy: 0 };
-    const waveCrests = []; // horizontal traveling crests inside the ribbons when clicked
+    let rails = [];
+    let packets = [];
+    let hoveredRail = -1;
+    const pointer = { x: -9999, y: -9999 };
 
-    const resizeSilk = () => {
+    const msgPool = [
+      { label: 'pacs.008', color: '#2563eb', bg: 'rgba(219,234,254,0.92)' },
+      { label: 'MT103',    color: '#db2777', bg: 'rgba(252,231,243,0.92)' },
+      { label: 'pacs.009', color: '#7c3aed', bg: 'rgba(237,233,254,0.92)' },
+      { label: 'camt.053', color: '#059669', bg: 'rgba(209,250,229,0.92)' },
+      { label: 'camt.054', color: '#0284c7', bg: 'rgba(224,242,254,0.92)' },
+      { label: 'pain.001', color: '#d97706', bg: 'rgba(254,243,199,0.92)' },
+      { label: 'pacs.002', color: '#0d9488', bg: 'rgba(204,251,241,0.92)' },
+      { label: 'MT202',    color: '#9333ea', bg: 'rgba(243,232,255,0.92)' },
+      { label: 'MT940',    color: '#0f766e', bg: 'rgba(204,251,241,0.92)' },
+      { label: 'camt.056', color: '#e11d48', bg: 'rgba(255,228,230,0.92)' }
+    ];
+
+    const hubNames = ['CHAPS', 'TARGET2', 'Fedwire', 'CHIPS', 'SEPA', 'CBPR+', 'MEPS', 'EURO1', 'Step1', 'SWIFT GPI'];
+
+    const buildRails = () => {
+      rails = [];
+      const rowFracs = [0.14, 0.27, 0.42, 0.58, 0.73, 0.87];
+      const colors = ['#2563eb', '#7c3aed', '#0ea5e9', '#059669', '#db2777', '#4f46e5'];
+
+      rowFracs.forEach((yf, idx) => {
+        const y0 = Math.round(H * yf);
+        const dir = idx % 2 === 0 ? 1 : -1;
+        const step = 42;
+        const bend1 = Math.round(W * (0.20 + ((idx * 7) % 10) * 0.015));
+        const bend2 = Math.round(W * (0.50 + ((idx * 5) % 9) * 0.012));
+        const bend3 = Math.round(W * (0.78 - ((idx * 3) % 7) * 0.012));
+        const offset1 = idx % 2 === 0 ? step : -step;
+        const offset2 = -offset1;
+
+        const pts = [
+          { x: -120, y: y0 },
+          { x: bend1, y: y0 },
+          { x: bend1 + 36, y: y0 + offset1 },
+          { x: bend2, y: y0 + offset1 },
+          { x: bend2 + 36, y: y0 + offset2 },
+          { x: bend3, y: y0 + offset2 },
+          { x: bend3 + 36, y: y0 },
+          { x: W + 120, y: y0 }
+        ];
+
+        // Precompute segment lengths for constant-speed packet motion
+        const segs = [];
+        let totalLen = 0;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const dx = pts[i + 1].x - pts[i].x;
+          const dy = pts[i + 1].y - pts[i].y;
+          const len = Math.hypot(dx, dy);
+          segs.push({ ax: pts[i].x, ay: pts[i].y, bx: pts[i + 1].x, by: pts[i + 1].y, len, start: totalLen });
+          totalLen += len;
+        }
+
+        // Hub junctions along the rail
+        const hubs = [
+          { frac: 0.24, name: hubNames[(idx * 2) % hubNames.length], pulse: 0 },
+          { frac: 0.56, name: hubNames[(idx * 2 + 1) % hubNames.length], pulse: 0 },
+          { frac: 0.82, name: hubNames[(idx * 2 + 4) % hubNames.length], pulse: 0 }
+        ];
+
+        rails.push({
+          pts, segs, totalLen, dir,
+          color: colors[idx % colors.length],
+          baseSpeed: 0.72 + (idx % 3) * 0.22,
+          hubs,
+          heat: 0
+        });
+      });
+
+      // Seed ambient payment packets moving cleanly across every rail
+      packets = [];
+      rails.forEach((rail, rIdx) => {
+        const count = W < 640 ? 1 : 2;
+        for (let k = 0; k < count; k++) {
+          const msg = msgPool[(rIdx * 2 + k) % msgPool.length];
+          packets.push({
+            railIdx: rIdx,
+            dist: (k / count + Math.random() * 0.2) * rail.totalLen,
+            speed: rail.baseSpeed * (0.9 + Math.random() * 0.25),
+            msg,
+            express: false,
+            lastHub: -1
+          });
+        }
+      });
+    };
+
+    const getPointAt = (rail, d) => {
+      const clamped = Math.max(0, Math.min(rail.totalLen, d));
+      for (let i = 0; i < rail.segs.length; i++) {
+        const s = rail.segs[i];
+        if (clamped <= s.start + s.len || i === rail.segs.length - 1) {
+          const t = s.len ? (clamped - s.start) / s.len : 0;
+          return { x: s.ax + (s.bx - s.ax) * t, y: s.ay + (s.by - s.ay) * t };
+        }
+      }
+      return rail.pts[0];
+    };
+
+    const distToRail = (rail, px, py) => {
+      let best = Infinity;
+      let bestDist = 0;
+      for (let i = 0; i < rail.segs.length; i++) {
+        const s = rail.segs[i];
+        const dx = s.bx - s.ax, dy = s.by - s.ay;
+        const l2 = dx * dx + dy * dy;
+        const t = l2 ? Math.max(0, Math.min(1, ((px - s.ax) * dx + (py - s.ay) * dy) / l2)) : 0;
+        const projX = s.ax + t * dx, projY = s.ay + t * dy;
+        const dist = Math.hypot(px - projX, py - projY);
+        if (dist < best) { best = dist; bestDist = s.start + t * s.len; }
+      }
+      return { dist: best, railDist: bestDist };
+    };
+
+    const resizeFlow = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = window.innerWidth;
       H = window.innerHeight;
-      silkCanvas.width = Math.round(W * dpr);
-      silkCanvas.height = Math.round(H * dpr);
+      flowCanvas.width = Math.round(W * dpr);
+      flowCanvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildRails();
     };
-    resizeSilk();
-    window.addEventListener('resize', resizeSilk);
+    resizeFlow();
+    window.addEventListener('resize', resizeFlow);
 
     window.addEventListener('pointermove', (e) => {
-      if (pointer.tx > -1000) {
-        pointer.vx = Math.max(-45, Math.min(45, e.clientX - pointer.tx));
-      }
-      pointer.tx = e.clientX;
-      pointer.ty = e.clientY;
-      pointer.energy = Math.min(1, pointer.energy + 0.14);
-    }, { passive: true });
-
-    window.addEventListener('pointerleave', () => {
-      pointer.tx = -9999;
-      pointer.ty = -9999;
-    });
-
-    // Clicking sends a silky horizontal harmonic crest across the ribbons (no burst particles!)
-    window.addEventListener('pointerdown', (e) => {
-      waveCrests.push({ x: e.clientX, y: e.clientY, age: 0, amp: 26 + Math.random() * 14 });
-      if (waveCrests.length > 5) waveCrests.shift();
-    }, { passive: true });
-
-    // 7 layered translucent silk ribbons spanning the bright viewport
-    const ribbons = [
-      { yFrac: 0.18, amp: 38, freq: 0.0024, speed: 0.00055, thick: 54, c0: 'rgba(37,99,235,0.16)', c1: 'rgba(124,58,237,0.14)', c2: 'rgba(14,165,233,0.12)', edge: 'rgba(37,99,235,0.34)', phase: 0.0 },
-      { yFrac: 0.28, amp: 46, freq: 0.0020, speed: -0.00048, thick: 44, c0: 'rgba(14,165,233,0.14)', c1: 'rgba(0,200,136,0.14)', c2: 'rgba(37,99,235,0.10)', edge: 'rgba(14,165,233,0.32)', phase: 1.3 },
-      { yFrac: 0.42, amp: 52, freq: 0.0026, speed: 0.00062, thick: 62, c0: 'rgba(124,58,237,0.13)', c1: 'rgba(255,46,147,0.12)', c2: 'rgba(37,99,235,0.12)', edge: 'rgba(124,58,237,0.30)', phase: 2.5 },
-      { yFrac: 0.56, amp: 42, freq: 0.0022, speed: -0.00058, thick: 48, c0: 'rgba(255,46,147,0.11)', c1: 'rgba(245,158,11,0.10)', c2: 'rgba(124,58,237,0.12)', edge: 'rgba(255,46,147,0.28)', phase: 3.8 },
-      { yFrac: 0.70, amp: 48, freq: 0.0025, speed: 0.00052, thick: 56, c0: 'rgba(0,200,136,0.14)', c1: 'rgba(14,165,233,0.13)', c2: 'rgba(37,99,235,0.11)', edge: 'rgba(0,200,136,0.34)', phase: 5.0 },
-      { yFrac: 0.84, amp: 36, freq: 0.0019, speed: -0.00044, thick: 68, c0: 'rgba(37,99,235,0.12)', c1: 'rgba(124,58,237,0.12)', c2: 'rgba(255,46,147,0.10)', edge: 'rgba(37,99,235,0.26)', phase: 6.1 },
-      { yFrac: 0.50, amp: 60, freq: 0.0017, speed: 0.00038, thick: 30, c0: 'rgba(255,255,255,0.52)', c1: 'rgba(224,231,255,0.40)', c2: 'rgba(252,231,243,0.45)', edge: 'rgba(255,255,255,0.85)', phase: 0.7 }
-    ];
-
-    const stepX = 28;
-    const renderSilk = (now) => {
-      ctx.clearRect(0, 0, W, H);
-
-      // Smooth pointer spring interpolation (no drawn circle anywhere!)
-      if (pointer.tx > -1000) {
-        if (pointer.x < -1000) { pointer.x = pointer.tx; pointer.y = pointer.ty; }
-        pointer.x += (pointer.tx - pointer.x) * 0.09;
-        pointer.y += (pointer.ty - pointer.y) * 0.09;
-      } else {
-        pointer.x = -9999;
-        pointer.y = -9999;
-      }
-      pointer.energy *= 0.94;
-      pointer.vx *= 0.9;
-
-      // Update traveling harmonic crests
-      for (let c = waveCrests.length - 1; c >= 0; c--) {
-        waveCrests[c].age += 1;
-        if (waveCrests[c].age > 110) waveCrests.splice(c, 1);
-      }
-
-      const t = reduceMotion ? 0 : now;
-
-      ribbons.forEach((rb) => {
-        const baseY = rb.yFrac * H;
-        const ptsTop = [];
-        const ptsBot = [];
-        const cols = Math.ceil(W / stepX) + 2;
-        const dynamicAmp = rb.amp * (1 + pointer.energy * 0.35);
-        const shiftX = t * rb.speed;
-
-        for (let i = 0; i < cols; i++) {
-          const x = i * stepX;
-          // Multi-harmonic liquid silk curve
-          let y = baseY
-            + Math.sin(x * rb.freq + shiftX + rb.phase) * dynamicAmp
-            + Math.sin(x * rb.freq * 1.9 - shiftX * 0.8 + rb.phase * 1.4) * (dynamicAmp * 0.32);
-
-          // Organic magnetic silk pull near pointer (zero visible cursor circle)
-          if (pointer.x > -1000) {
-            const dx = x - pointer.x;
-            const dy = baseY - pointer.y;
-            const distSq = dx * dx + dy * dy;
-            const radius = 260;
-            if (distSq < radius * radius) {
-              const influence = Math.pow(1 - Math.sqrt(distSq) / radius, 2);
-              const pullDir = dy >= 0 ? 1 : -1;
-              y += pullDir * influence * (46 + Math.abs(pointer.vx) * 0.65);
-            }
-          }
-
-          // Traveling harmonic ribbon crests triggered by clicks
-          for (let c = 0; c < waveCrests.length; c++) {
-            const wc = waveCrests[c];
-            const distFromOrigin = Math.abs(x - wc.x);
-            const waveFront = wc.age * 11;
-            const delta = distFromOrigin - waveFront;
-            const verticalFade = Math.max(0, 1 - Math.abs(baseY - wc.y) / (H * 0.55));
-            const envelope = Math.exp(-(delta * delta) / 9500) * Math.max(0, 1 - wc.age / 110) * verticalFade;
-            y += Math.sin(delta * 0.045) * wc.amp * envelope;
-          }
-
-          const thickness = rb.thick * (0.72 + 0.35 * Math.sin(x * 0.004 + shiftX * 0.7 + rb.phase));
-          ptsTop.push({ x, y: y - thickness * 0.5 });
-          ptsBot.push({ x, y: y + thickness * 0.5 });
-        }
-
-        // Smooth filled ribbon band
-        const grad = ctx.createLinearGradient(0, baseY - 60, W, baseY + 60);
-        grad.addColorStop(0, rb.c0);
-        grad.addColorStop(0.5, rb.c1);
-        grad.addColorStop(1, rb.c2);
-
-        ctx.beginPath();
-        ctx.moveTo(ptsTop[0].x, ptsTop[0].y);
-        for (let i = 1; i < ptsTop.length - 1; i++) {
-          const xc = (ptsTop[i].x + ptsTop[i + 1].x) * 0.5;
-          const yc = (ptsTop[i].y + ptsTop[i + 1].y) * 0.5;
-          ctx.quadraticCurveTo(ptsTop[i].x, ptsTop[i].y, xc, yc);
-        }
-        for (let i = ptsBot.length - 1; i > 0; i--) {
-          const xc = (ptsBot[i].x + ptsBot[i - 1].x) * 0.5;
-          const yc = (ptsBot[i].y + ptsBot[i - 1].y) * 0.5;
-          ctx.quadraticCurveTo(ptsBot[i].x, ptsBot[i].y, xc, yc);
-        }
-        ctx.closePath();
-        ctx.fillStyle = grad;
-        ctx.fill();
-
-        // Crisp luminous top contour thread
-        ctx.beginPath();
-        ctx.moveTo(ptsTop[0].x, ptsTop[0].y);
-        for (let i = 1; i < ptsTop.length - 1; i++) {
-          const xc = (ptsTop[i].x + ptsTop[i + 1].x) * 0.5;
-          const yc = (ptsTop[i].y + ptsTop[i + 1].y) * 0.5;
-          ctx.quadraticCurveTo(ptsTop[i].x, ptsTop[i].y, xc, yc);
-        }
-        ctx.strokeStyle = rb.edge;
-        ctx.lineWidth = 1.25;
-        ctx.stroke();
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      let nearest = -1, minD = 54;
+      rails.forEach((r, idx) => {
+        const res = distToRail(r, e.clientX, e.clientY);
+        if (res.dist < minD) { minD = res.dist; nearest = idx; }
       });
+      hoveredRail = nearest;
+    }, { passive: true });
 
-      if (!reduceMotion) requestAnimationFrame(renderSilk);
+    window.addEventListener('pointerleave', () => { hoveredRail = -1; });
+
+    // Clicking anywhere dispatches an EXPRESS ISO 20022/SWIFT packet onto the nearest clearing rail
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('a, button, input, .flip-card, .cert-modal-card')) return;
+      let bestIdx = 0, bestD = Infinity, startDist = 0;
+      rails.forEach((r, idx) => {
+        const res = distToRail(r, e.clientX, e.clientY);
+        if (res.dist < bestD) { bestD = res.dist; bestIdx = idx; startDist = res.railDist; }
+      });
+      const rail = rails[bestIdx];
+      rail.heat = 1;
+      const msg = msgPool[Math.floor(Math.random() * msgPool.length)];
+      packets.push({
+        railIdx: bestIdx,
+        dist: startDist,
+        speed: rail.baseSpeed * 2.55,
+        msg,
+        express: true,
+        lastHub: -1
+      });
+      if (packets.length > 26) packets.shift();
+    }, { passive: true });
+
+    const drawGrid = () => {
+      ctx.fillStyle = 'rgba(37, 99, 235, 0.08)';
+      const g = 44;
+      for (let x = 22; x < W; x += g) {
+        for (let y = 22; y < H; y += g) {
+          ctx.fillRect(x, y, 1.5, 1.5);
+        }
+      }
     };
-    requestAnimationFrame(renderSilk);
+
+    const drawRail = (rail, idx) => {
+      const isHover = idx === hoveredRail;
+      rail.heat += ((isHover ? 1 : 0) - rail.heat) * 0.08;
+
+      ctx.beginPath();
+      ctx.moveTo(rail.pts[0].x, rail.pts[0].y);
+      for (let i = 1; i < rail.pts.length; i++) ctx.lineTo(rail.pts[i].x, rail.pts[i].y);
+      ctx.strokeStyle = rail.color;
+      ctx.globalAlpha = 0.13 + rail.heat * 0.28;
+      ctx.lineWidth = 1.6 + rail.heat * 1.4;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      // Subtle dashed center signal line showing direction
+      ctx.beginPath();
+      ctx.moveTo(rail.pts[0].x, rail.pts[0].y);
+      for (let i = 1; i < rail.pts.length; i++) ctx.lineTo(rail.pts[i].x, rail.pts[i].y);
+      ctx.setLineDash([6, 14]);
+      ctx.lineDashOffset = reduceMotion ? 0 : -(performance.now() * 0.03 * rail.dir * (1 + rail.heat * 1.4));
+      ctx.globalAlpha = 0.14 + rail.heat * 0.34;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+
+      // Clearing hub junctions
+      rail.hubs.forEach((h) => {
+        h.pulse = Math.max(0, h.pulse - 0.025);
+        const pos = getPointAt(rail, h.frac * rail.totalLen);
+        if (pos.x < -40 || pos.x > W + 40) return;
+
+        // Settlement tick ring when a packet clears through the hub
+        if (h.pulse > 0.01) {
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 7 + (1 - h.pulse) * 18, 0, Math.PI * 2);
+          ctx.strokeStyle = rail.color;
+          ctx.globalAlpha = h.pulse * 0.55;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 4.5 + h.pulse * 2, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = rail.color;
+        ctx.globalAlpha = 0.38 + h.pulse * 0.55 + rail.heat * 0.25;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        // Crisp subtle scheme label
+        ctx.font = '600 9.5px "IBM Plex Mono", monospace';
+        ctx.fillStyle = rail.color;
+        ctx.globalAlpha = 0.28 + rail.heat * 0.48 + h.pulse * 0.4;
+        ctx.textAlign = 'center';
+        ctx.fillText(h.name, pos.x, pos.y - 10);
+        ctx.globalAlpha = 1;
+      });
+    };
+
+    const drawPacketPill = (x, y, label, color, bg, express, trailX, trailY) => {
+      // Soft directional flow trail
+      const g = ctx.createLinearGradient(trailX, trailY, x, y);
+      g.addColorStop(0, 'rgba(255,255,255,0)');
+      g.addColorStop(1, color);
+      ctx.beginPath();
+      ctx.moveTo(trailX, trailY);
+      ctx.lineTo(x, y);
+      ctx.strokeStyle = g;
+      ctx.globalAlpha = express ? 0.55 : 0.3;
+      ctx.lineWidth = express ? 3.5 : 2.2;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Capsule pill badge
+      ctx.font = '600 9.5px "IBM Plex Mono", monospace';
+      const tw = ctx.measureText(label).width;
+      const pw = tw + 14;
+      const ph = 18;
+      const rx = x - pw / 2;
+      const ry = y - ph / 2;
+
+      ctx.beginPath();
+      ctx.roundRect(rx, ry, pw, ph, 9);
+      ctx.fillStyle = bg;
+      ctx.globalAlpha = express ? 0.96 : 0.72;
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = express ? 0.85 : 0.42;
+      ctx.lineWidth = express ? 1.5 : 1;
+      ctx.stroke();
+
+      ctx.fillStyle = color;
+      ctx.globalAlpha = express ? 1 : 0.8;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, x, y + 0.5);
+      ctx.globalAlpha = 1;
+      ctx.textBaseline = 'alphabetic';
+    };
+
+    const renderFlow = () => {
+      ctx.clearRect(0, 0, W, H);
+      drawGrid();
+      rails.forEach(drawRail);
+
+      for (let i = packets.length - 1; i >= 0; i--) {
+        const p = packets[i];
+        const rail = rails[p.railIdx];
+        if (!rail) continue;
+
+        if (!reduceMotion) {
+          const boost = p.railIdx === hoveredRail ? 1.9 : 1;
+          p.dist += rail.dir * p.speed * boost;
+        }
+
+        // Loop ambient packets; retire express packets after crossing viewport
+        if (p.dist > rail.totalLen || p.dist < 0) {
+          if (p.express) { packets.splice(i, 1); continue; }
+          p.dist = rail.dir > 0 ? 0 : rail.totalLen;
+          p.lastHub = -1;
+          p.msg = msgPool[Math.floor(Math.random() * msgPool.length)];
+        }
+
+        // Trigger hub settlement pulse when packet crosses a junction
+        rail.hubs.forEach((h, hIdx) => {
+          const hd = h.frac * rail.totalLen;
+          if (Math.abs(p.dist - hd) < 14 && p.lastHub !== hIdx) {
+            h.pulse = 1;
+            p.lastHub = hIdx;
+          }
+        });
+
+        const pos = getPointAt(rail, p.dist);
+        if (pos.x < -90 || pos.x > W + 90) continue;
+        const trailPos = getPointAt(rail, p.dist - rail.dir * (p.express ? 64 : 40));
+        drawPacketPill(pos.x, pos.y, p.msg.label, p.msg.color, p.msg.bg, p.express, trailPos.x, trailPos.y);
+      }
+
+      if (!reduceMotion) requestAnimationFrame(renderFlow);
+    };
+    renderFlow();
   }
 
   /* 2. Mobile Top-Bar Drawer */
