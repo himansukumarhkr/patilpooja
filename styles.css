@@ -569,6 +569,25 @@ body.ready .rise-in.show, .rise-in.show {
   background: linear-gradient(120deg, rgba(255,46,147,0.12), rgba(124,58,237,0.12), rgba(14,165,233,0.12));
   border: 1.5px solid #fff; font-size: 0.92rem;
 }
+.award-showcase {
+  display: grid;
+  grid-template-columns: minmax(220px, 340px) 1fr;
+  gap: 22px;
+  align-items: center;
+  padding: 20px;
+}
+.award-thumb {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+  border: 1.5px solid #fff;
+}
+.award-info p { margin-top: 8px; color: var(--muted); font-size: 0.92rem; }
+@media (max-width: 720px) {
+  .award-showcase { grid-template-columns: 1fr; }
+}
 
 .cluster-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px; }
 .cl-btn {
