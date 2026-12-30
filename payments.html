@@ -59,12 +59,24 @@
           <div class="gyro-layout">
             <div class="gyro-visual">
               <div class="gyro-system" id="gyro-system">
+                <svg class="gyro-progress-svg" viewBox="0 0 360 360" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="gyroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#00c888"/>
+                      <stop offset="50%" stop-color="#2563eb"/>
+                      <stop offset="100%" stop-color="#ff2e93"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="180" cy="180" r="158" fill="none" stroke="rgba(37,99,235,0.14)" stroke-width="10"/>
+                  <circle id="gyro-progress-arc" cx="180" cy="180" r="158" fill="none" stroke="url(#gyroGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="992.74" stroke-dashoffset="794.19" transform="rotate(-90 180 180)"/>
+                </svg>
                 <div class="ring-3d r1"></div>
                 <div class="ring-3d r2"></div>
                 <div class="ring-3d r3"></div>
                 <div class="gyro-core">
                   <span class="gc-step" id="gc-step">01</span>
                   <strong id="gc-name">INITIATION</strong>
+                  <small class="gc-pct" id="gc-pct">20% FLOW</small>
                 </div>
                 <button class="orb-btn active" data-s="0" style="--deg:-90deg" type="button">01 Init</button>
                 <button class="orb-btn" data-s="1" style="--deg:-18deg" type="button">02 Process</button>

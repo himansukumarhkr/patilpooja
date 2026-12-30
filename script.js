@@ -412,24 +412,37 @@
       { n: '04', name: 'SETTLEMENT', t: 'Settlement', d: 'Verifying correspondent banking flows, Nostro and Vostro account movements, real-time pacs.002 statuses, and SWIFT GPI UETR tracking.', tags: ['Nostro / Vostro', 'pacs.002', 'UETR'] },
       { n: '05', name: 'RECONCILE', t: 'Reconciliation', d: 'Reconciling intraday debit/credit notifications (MT900/910, camt.054) and end-of-day statements (MT940/950, camt.053) plus camt.056 recalls.', tags: ['camt.053', 'camt.054', 'MT940 / MT950'] }
     ];
-    const r1 = document.querySelector('.r1'), r2 = document.querySelector('.r2'), r3 = document.querySelector('.r3');
-    document.querySelectorAll('.orb-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.s);
-        const p = phases[idx];
-        document.querySelectorAll('.orb-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('gc-step').textContent = p.n;
-        document.getElementById('gc-name').textContent = p.name;
-        document.getElementById('dg-index').textContent = `PHASE ${p.n} / 05`;
-        document.getElementById('dg-title').textContent = p.t;
-        document.getElementById('dg-desc').textContent = p.d;
-        document.getElementById('dg-tags').innerHTML = p.tags.map(t => `<span>${t}</span>`).join('');
-        r1.style.transform = `rotate(${idx * 72}deg)`;
-        r2.style.transform = `rotate(${-idx * 90}deg)`;
-        r3.style.transform = `rotate(${idx * 120}deg)`;
+    const r2 = document.querySelector('.r2'), r3 = document.querySelector('.r3');
+    const progArc = document.getElementById('gyro-progress-arc');
+    const gcPct = document.getElementById('gc-pct');
+    const CIRC = 2 * Math.PI * 158; // 992.74
+    const orbBtns = [...document.querySelectorAll('.orb-btn')];
+    const baseLabels = orbBtns.map(b => b.textContent);
+
+    const setStage = (idx) => {
+      const p = phases[idx];
+      const frac = (idx + 1) / phases.length;
+      if (progArc) progArc.style.strokeDashoffset = (CIRC * (1 - frac)).toFixed(2);
+      if (gcPct) gcPct.textContent = `${Math.round(frac * 100)}% FLOW`;
+      orbBtns.forEach((b, i) => {
+        b.classList.toggle('active', i === idx);
+        b.classList.toggle('completed', i < idx);
+        b.textContent = i < idx ? `✓ ${baseLabels[i]}` : baseLabels[i];
       });
+      document.getElementById('gc-step').textContent = p.n;
+      document.getElementById('gc-name').textContent = p.name;
+      document.getElementById('dg-index').textContent = `PHASE ${p.n} / 05 — ${Math.round(frac * 100)}% COMPLETE`;
+      document.getElementById('dg-title').textContent = p.t;
+      document.getElementById('dg-desc').textContent = p.d;
+      document.getElementById('dg-tags').innerHTML = p.tags.map(t => `<span>${t}</span>`).join('');
+      if (r2) r2.style.transform = `rotate(${-idx * 72}deg)`;
+      if (r3) r3.style.transform = `rotate(${idx * 108}deg)`;
+    };
+
+    orbBtns.forEach(btn => {
+      btn.addEventListener('click', () => setStage(Number(btn.dataset.s)));
     });
+    setStage(0);
   }
 
   /* 7. Payments Page: Animated Global Payment Mesh Canvas */
