@@ -4,600 +4,137 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pooja Patil — ISO 20022 &amp; SWIFT Specialist | patilpooja.com</title>
-  <meta name="description" content="Pooja Patil — Quality Engineering Analyst at Accenture. Bright Web3 interactive portfolio showcasing ISO 20022 MX migration, SWIFT MT/MX coexistence, and global payment schemes." />
+  <meta name="description" content="Pooja Patil — Quality Engineering Analyst at Accenture specializing in Payments Domain, ISO 20022 MX migration, SWIFT MT/MX coexistence, and global payment schemes." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://patilpooja.com/" />
   <meta property="og:title" content="Pooja Patil — Payments Domain | ISO 20022 & SWIFT Specialist" />
-  <meta property="og:description" content="Interactive Web3-styled portfolio of Pooja Patil, Quality Engineering Analyst at Accenture in Pune, India." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Luminous Prism Gate Intro (600ms) -->
-  <div class="prism-gate" id="prism-gate" aria-hidden="true">
-    <div class="gate-shard gate-l"></div>
-    <div class="gate-shard gate-r"></div>
-    <div class="gate-emblem">
-      <div class="emblem-ring"></div>
-      <span>PP</span>
-    </div>
+  <div class="page-veil" id="page-veil" aria-hidden="true"></div>
+
+  <!-- Original Sculptural Liquid Ribbon Backdrop (No constellation, no click burst) -->
+  <div class="sculpt-bg" aria-hidden="true">
+    <svg class="sculpt-ribbon top-r" viewBox="0 0 1600 320" fill="none">
+      <path d="M-40 200 C 300 20, 680 310, 1080 120 S 1460 30, 1660 190" stroke="url(#rg1)" stroke-width="46" stroke-linecap="round" opacity="0.22"/>
+      <defs>
+        <linearGradient id="rg1" x1="0" y1="0" x2="1600" y2="0">
+          <stop offset="0%" stop-color="#2563eb"/>
+          <stop offset="50%" stop-color="#7c3aed"/>
+          <stop offset="100%" stop-color="#ff2e93"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <svg class="sculpt-ribbon bot-r" viewBox="0 0 1600 320" fill="none">
+      <path d="M-60 120 C 340 290, 740 10, 1140 200 S 1480 260, 1660 110" stroke="url(#rg2)" stroke-width="38" stroke-linecap="round" opacity="0.2"/>
+      <defs>
+        <linearGradient id="rg2" x1="0" y1="0" x2="1600" y2="0">
+          <stop offset="0%" stop-color="#00c888"/>
+          <stop offset="55%" stop-color="#0ea5e9"/>
+          <stop offset="100%" stop-color="#7c3aed"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="prism-orb-bg po-1"></div>
+    <div class="prism-orb-bg po-2"></div>
+    <div class="prism-orb-bg po-3"></div>
   </div>
 
-  <!-- Full-Viewport Bright Web3 3D Lattice & Particle Canvas (NO mouse circle) -->
-  <canvas id="web3-canvas" aria-hidden="true"></canvas>
-
-  <!-- Soft Animated Daylight Aurora Ribbons -->
-  <div class="light-auroras" aria-hidden="true">
-    <div class="aur aur-1"></div>
-    <div class="aur aur-2"></div>
-    <div class="aur aur-3"></div>
-    <div class="aur aur-4"></div>
-  </div>
-
-  <!-- Minimal Bright Top Bar -->
-  <header class="topbar" id="topbar">
-    <a href="#stage" class="tb-brand">
+  <!-- Top-Only Navigation -->
+  <header class="topbar">
+    <a href="index.html" class="tb-brand">
       <span class="tb-cube" aria-hidden="true"></span>
       <span>PATILPOOJA<span class="tb-dot">.COM</span></span>
     </a>
-
-    <nav class="tb-links" aria-label="Primary chapters">
-      <a href="#gyro">Lifecycle</a>
-      <a href="#mesh">Networks</a>
-      <a href="#bridge">MT⇄MX</a>
-      <a href="#ledger">Experience</a>
-      <a href="#constellation">Skills</a>
-      <a href="#vault">Badges</a>
+    <nav class="tb-links" aria-label="Primary pages">
+      <a href="index.html" class="active">Home</a>
+      <a href="payments.html">Payments Lab</a>
+      <a href="experience.html">Experience &amp; Skills</a>
+      <a href="credentials.html">Credentials &amp; Contact</a>
     </nav>
-
     <button class="tb-menu-btn" id="tb-menu-btn" type="button" aria-expanded="false" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
   </header>
 
-  <!-- Mobile / Fullscreen Prism Drawer -->
-  <div class="prism-drawer" id="prism-drawer" aria-hidden="true">
-    <a href="#gyro">01 / Lifecycle Gyro</a>
-    <a href="#mesh">02 / Live Payment Mesh</a>
-    <a href="#bridge">03 / MT ⇄ MX Bridge</a>
-    <a href="#ledger">04 / Accenture Ledger</a>
-    <a href="#constellation">05 / Skill Constellation</a>
-    <a href="#vault">06 / Holo Credentials</a>
-    <a href="#connect">07 / Connect</a>
-  </div>
+  <nav class="top-drawer" id="top-drawer" aria-label="Mobile menu">
+    <a href="index.html" class="active">Home</a>
+    <a href="payments.html">Payments Lab</a>
+    <a href="experience.html">Experience &amp; Skills</a>
+    <a href="credentials.html">Credentials &amp; Contact</a>
+  </nav>
 
   <main>
-    <!-- =========================
-         HERO: BRIGHT WEB3 3D CRYSTAL STAGE
-         ========================= -->
-    <section id="stage" class="hero-stage">
-      <div class="hero-inner">
-        <div class="hero-eyebrow pop-in">
-          <span class="blink-gem"></span>
-          <span>PUNE, INDIA &nbsp;•&nbsp; ACCENTURE &nbsp;•&nbsp; PAYMENTS DOMAIN</span>
-        </div>
-
-        <!-- Draggable 3D Interactive Web3 Crystal Protocol Core -->
-        <div class="crystal-arena" id="crystal-arena" aria-label="Interactive draggable 3D ISO 20022 cube">
-          <div class="gyro-halo halo-a"></div>
-          <div class="gyro-halo halo-b"></div>
-          <div class="crystal-cube" id="crystal-cube">
-            <div class="face front"><span>pacs.008</span><small>ISO 20022</small></div>
-            <div class="face back"><span>MT103</span><small>SWIFT FIN</small></div>
-            <div class="face right"><span>TARGET2</span><small>EU RTGS</small></div>
-            <div class="face left"><span>CHAPS</span><small>UK RTGS</small></div>
-            <div class="face top"><span>CBPR+</span><small>SWIFT GPI</small></div>
-            <div class="face bottom"><span>Fedwire</span><small>US RTGS</small></div>
-          </div>
-          <div class="arena-hint">DRAG TO SPIN 3D PROTOCOL CUBE</div>
-        </div>
-
-        <h1 class="hero-name pop-in">
-          <span class="chrome-text">Pooja Patil</span>
-        </h1>
-
-        <p class="hero-role pop-in">
-          Quality Engineering Analyst &nbsp;<span class="role-pill">ISO 20022</span>&nbsp; &amp; &nbsp;<span class="role-pill alt">SWIFT Specialist</span>
-        </p>
-
-        <p class="hero-copy pop-in">
-          Leading zero-regression ISO 20022 MX migrations across <strong>9 global payment schemes</strong>,
-          MT-to-MX coexistence bridges, and cross-border RTGS / ACH clearing for a British multinational corporate investment bank.
-        </p>
-
-        <div class="hero-btns pop-in">
-          <a href="#mesh" class="btn-prism">
-            <span>Launch Payment Mesh</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </a>
-          <a href="#bridge" class="btn-crystal">Simulate MT ⇄ MX</a>
-        </div>
-
-        <!-- Animated Stat Capsules -->
-        <div class="stat-orbit-row pop-in">
-          <div class="stat-orb"><b class="num-roll" data-target="9">0</b><span>Global Schemes</span></div>
-          <div class="stat-orb"><b class="num-roll" data-target="2.5" data-dec="1">0</b><span>Years Exp.</span></div>
-          <div class="stat-orb"><b class="num-roll" data-target="15">0</b><span>MT &amp; MX Formats</span></div>
-          <div class="stat-orb"><b class="num-roll" data-target="4">0</b><span>AI &amp; Cloud Certs</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================
-         CHAPTER 1: 3-RING INTERACTIVE LIFECYCLE GYROSCOPE
-         ========================= -->
-    <section id="gyro" class="band band-glass">
-      <div class="container">
-        <div class="band-head flip-in">
-          <span class="band-kicker">CHAPTER 01 — TRANSACTION ENGINE</span>
-          <h2 class="band-title">Payment Lifecycle <span class="irid">Gyroscope</span></h2>
-        </div>
-
-        <div class="gyro-layout">
-          <div class="gyro-visual flip-in">
-            <div class="gyro-system" id="gyro-system">
-              <div class="ring-3d r1"></div>
-              <div class="ring-3d r2"></div>
-              <div class="ring-3d r3"></div>
-              <div class="gyro-core">
-                <span class="gc-step" id="gc-step">01</span>
-                <strong id="gc-name">INITIATION</strong>
-              </div>
-              <button class="orb-btn active" data-s="0" style="--deg:-90deg" type="button">01 Init</button>
-              <button class="orb-btn" data-s="1" style="--deg:-18deg" type="button">02 Process</button>
-              <button class="orb-btn" data-s="2" style="--deg:54deg" type="button">03 Clear</button>
-              <button class="orb-btn" data-s="3" style="--deg:126deg" type="button">04 Settle</button>
-              <button class="orb-btn" data-s="4" style="--deg:198deg" type="button">05 Reconcile</button>
-            </div>
-          </div>
-
-          <div class="gyro-detail flip-in">
-            <div class="detail-glass" id="gyro-card">
-              <div class="dg-top">
-                <span class="dg-index" id="dg-index">PHASE 01 / 05</span>
-                <span class="dg-live">● ACTIVE NODE</span>
-              </div>
-              <h3 id="dg-title">Initiation</h3>
-              <p id="dg-desc">Validating corporate and bank payment initiation payloads (pain.001, MT103) for schema integrity, mandatory fields, and customer instruction accuracy.</p>
-              <div class="dg-tags" id="dg-tags">
-                <span>pain.001</span><span>MT103</span><span>Schema Check</span>
-              </div>
-            </div>
-
-            <div class="profile-glass">
-              <h4>Professional Profile</h4>
-              <p>
-                Quality Engineering Analyst at Accenture with 2.5 years of experience in payments domain testing for a British multinational corporate investment bank. Specialist in ISO 20022 migration testing across CHAPS, Fedwire, CHIPS, MEPS, SEPA, CBPR+, EURO1, Step1, and TARGET2. Strong knowledge of SWIFT MT and MX formats, payment transaction lifecycle, clearing and settlement mechanisms, correspondent banking concepts, and domestic and cross-border payment flows. Skilled in end-to-end STLC including test scope definition, test case design, execution, defect tracking, and test evidencing.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================
-         CHAPTER 2: LIVE ANIMATED GLOBAL PAYMENT MESH
-         ========================= -->
-    <section id="mesh" class="band band-mesh">
-      <div class="container">
-        <div class="band-head flip-in">
-          <span class="band-kicker">CHAPTER 02 — LIVE CLEARING TOPOLOGY</span>
-          <h2 class="band-title">Global Payment <span class="irid">Mesh</span></h2>
-          <p class="band-sub">Click any clearing hub or filter to trigger high-speed packet streams across all 11 global payment schemes.</p>
-        </div>
-
-        <div class="hub-bar flip-in">
-          <button class="hub-pill active" data-hub="ALL" type="button">ALL (11)</button>
-          <button class="hub-pill" data-hub="UK" type="button">UK</button>
-          <button class="hub-pill" data-hub="US" type="button">US</button>
-          <button class="hub-pill" data-hub="EU" type="button">EU</button>
-          <button class="hub-pill" data-hub="SG" type="button">SG &amp; GLOBAL</button>
-          <button class="burst-btn" id="burst-btn" type="button">⚡ Fire Packet Burst</button>
-        </div>
-
-        <div class="mesh-stage flip-in">
-          <canvas id="mesh-canvas" width="1040" height="400" aria-label="Interactive animated global payment corridor network"></canvas>
-          <div class="mesh-overlay-labels">
-            <button class="map-node" style="left:21%;top:42%" data-node="US" type="button">
-              <span class="mn-dot"></span>
-              <strong>US</strong>
-              <small>Fedwire • CHIPS</small>
-            </button>
-            <button class="map-node" style="left:46%;top:31%" data-node="UK" type="button">
-              <span class="mn-dot"></span>
-              <strong>UK</strong>
-              <small>CHAPS • FPS</small>
-            </button>
-            <button class="map-node" style="left:55%;top:50%" data-node="EU" type="button">
-              <span class="mn-dot"></span>
-              <strong>EU</strong>
-              <small>TARGET2 • SEPA • EURO1 • Step1</small>
-            </button>
-            <button class="map-node" style="left:79%;top:62%" data-node="SG" type="button">
-              <span class="mn-dot"></span>
-              <strong>SG &amp; GLOBAL</strong>
-              <small>MEPS • CBPR+ • SWIFT GPI</small>
-            </button>
-          </div>
-          <div class="mesh-telemetry">
-            <span>PACKETS ROUTED: <b id="pkt-count">0</b></span>
-            <span>ACTIVE HUB: <b id="hub-label">ALL NETWORKS</b></span>
-          </div>
-        </div>
-
-        <div class="schemes-matrix" id="schemes-matrix"></div>
-      </div>
-    </section>
-
-    <!-- =========================
-         CHAPTER 3: INTERACTIVE MT ⇄ MX ENERGY BRIDGE
-         ========================= -->
-    <section id="bridge" class="band band-bridge">
-      <div class="container">
-        <div class="band-head flip-in">
-          <span class="band-kicker">CHAPTER 03 — PROTOCOL TRANSLATOR</span>
-          <h2 class="band-title">SWIFT MT <span class="irid">⇄</span> ISO 20022 MX</h2>
-          <p class="band-sub">Select any message pair and trigger the live 5-stage Python validation &amp; coexistence pipeline.</p>
-        </div>
-
-        <div class="bridge-selector-row flip-in" id="bridge-selectors"></div>
-
-        <div class="bridge-deck flip-in">
-          <div class="proto-panel mt-panel">
-            <div class="pp-head">
-              <span class="pp-badge">LEGACY SWIFT MT</span>
-              <span class="pp-cat" id="pp-mt-cat">CAT 1</span>
-            </div>
-            <div class="pp-code" id="pp-mt-code">MT103</div>
-            <div class="pp-title" id="pp-mt-title">Single Customer Credit Transfer</div>
-            <p class="pp-desc" id="pp-mt-desc">Customer-originated cross-border credit transfer format undergoing MT-to-MX coexistence.</p>
-          </div>
-
-          <div class="conduit-zone">
-            <canvas id="conduit-canvas" width="200" height="110" aria-hidden="true"></canvas>
-            <button class="run-pipe-btn" id="run-pipe-btn" type="button">
-              <span>▶ RUN PIPELINE</span>
-            </button>
-          </div>
-
-          <div class="proto-panel mx-panel">
-            <div class="pp-head">
-              <span class="pp-badge mx">ISO 20022 MX</span>
-              <span class="pp-cat">XML</span>
-            </div>
-            <div class="pp-code" id="pp-mx-code">pacs.008</div>
-            <div class="pp-title" id="pp-mx-title">FI to FI Customer Credit Transfer</div>
-            <p class="pp-desc" id="pp-mx-desc">Structured XML payload verified across CBPR+, CHAPS, Fedwire, CHIPS, TARGET2, EURO1, and MEPS.</p>
-          </div>
-        </div>
-
-        <!-- Animated 5-Stage Consensus Rings -->
-        <div class="consensus-bar flip-in" id="consensus-bar">
-          <div class="c-node" data-c="0">
-            <div class="c-ring"><span>01</span></div>
-            <strong>Parse</strong>
-          </div>
-          <div class="c-link"></div>
-          <div class="c-node" data-c="1">
-            <div class="c-ring"><span>02</span></div>
-            <strong>Validate</strong>
-          </div>
-          <div class="c-link"></div>
-          <div class="c-node" data-c="2">
-            <div class="c-ring"><span>03</span></div>
-            <strong>Map MT⇄MX</strong>
-          </div>
-          <div class="c-link"></div>
-          <div class="c-node" data-c="3">
-            <div class="c-ring"><span>04</span></div>
-            <strong>UETR Route</strong>
-          </div>
-          <div class="c-link"></div>
-          <div class="c-node" data-c="4">
-            <div class="c-ring"><span>05</span></div>
-            <strong>Verified</strong>
-          </div>
-        </div>
-
-        <div class="live-stream-box flip-in" id="live-stream-box">
-          <span class="stream-prefix">LIVE&gt;</span>
-          <span id="stream-text">Ready — pick any MT/MX pair and click RUN PIPELINE to simulate Python validation &amp; coexistence checks.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================
-         CHAPTER 4: ANIMATED CAREER LEDGER & AWARD MEDAL
-         ========================= -->
-    <section id="ledger" class="band band-ledger">
-      <div class="container">
-        <div class="ledger-top flip-in">
-          <div>
-            <span class="band-kicker">CHAPTER 04 — EXPERIENCE &amp; RECOGNITION</span>
-            <h2 class="band-title">Accenture <span class="irid">Journey</span></h2>
-            <p class="exp-meta">
-              <strong>Pune, India &nbsp;•&nbsp; May 2024 – Present</strong><br/>
-              Quality Engineering Analyst <em>(Jun 2026 – Present)</em> &nbsp;|&nbsp; Associate Quality Engineer <em>(May 2024 – Jun 2026)</em>
-            </p>
-            <p class="exp-client">
-              Client: British Multinational Corporate Investment Bank &nbsp;•&nbsp; ISO 20022 MX Migration, SWIFT MT/MX Coexistence, RTGS &amp; ACH Clearing, Python, Jira, GitLab
-            </p>
-          </div>
-
-          <div class="medal-3d" aria-label="Bright Beginners Award Accenture Nov 2024">
-            <div class="medal-ring-spin"></div>
-            <div class="medal-face">
-              <span>★</span>
-              <strong>BRIGHT<br/>BEGINNERS</strong>
-              <small>NOV 2024</small>
-            </div>
-          </div>
-        </div>
-
-        <div class="xp-accordion" id="xp-accordion">
-          <div class="xp-item open flip-in">
-            <button class="xp-head" type="button" aria-expanded="true">
-              <span class="xp-idx">01</span>
-              <span class="xp-label">End-to-end ISO 20022 MX migration across 9 global payment schemes</span>
-              <span class="xp-chev">+</span>
-            </button>
-            <div class="xp-body"><p>Led end-to-end ISO 20022 MX migration testing across 9 global payment schemes — CHAPS, Fedwire, CHIPS, MEPS, SEPA, CBPR+, EURO1, Step1, and TARGET2 — covering UK, US, Singapore, and EU jurisdictions.</p></div>
-          </div>
-          <div class="xp-item flip-in">
-            <button class="xp-head" type="button" aria-expanded="false">
-              <span class="xp-idx">02</span>
-              <span class="xp-label">MT-to-MX coexistence testing with zero regression impact</span>
-              <span class="xp-chev">+</span>
-            </button>
-            <div class="xp-body"><p>Validated ISO 20022 message types (pacs.008, pacs.009, pacs.002, camt.053/054/056, pain.001/002) and performed MT-to-MX coexistence testing for SWIFT MT103, MT202, MT900, MT940 series with zero regression impact.</p></div>
-          </div>
-          <div class="xp-item flip-in">
-            <button class="xp-head" type="button" aria-expanded="false">
-              <span class="xp-idx">03</span>
-              <span class="xp-label">Complete payment lifecycle testing across RTGS &amp; ACH</span>
-              <span class="xp-chev">+</span>
-            </button>
-            <div class="xp-body"><p>Tested complete payment transaction lifecycle — initiation, processing, clearing, settlement, and reconciliation — across high-value RTGS and low-value ACH payment types, including cross-border international payment flows.</p></div>
-          </div>
-          <div class="xp-item flip-in">
-            <button class="xp-head" type="button" aria-expanded="false">
-              <span class="xp-idx">04</span>
-              <span class="xp-label">Clearing, settlement, Nostro/Vostro &amp; CBPR+ SWIFT GPI routing</span>
-              <span class="xp-chev">+</span>
-            </button>
-            <div class="xp-body"><p>Validated clearing and settlement mechanisms (RTGS and DNS), correspondent banking flows (Nostro and Vostro accounts), and CBPR+ SWIFT GPI routing with UETR end-to-end tracking.</p></div>
-          </div>
-          <div class="xp-item flip-in">
-            <button class="xp-head" type="button" aria-expanded="false">
-              <span class="xp-idx">05</span>
-              <span class="xp-label">STLC scope, Jira defect tracking, evidence packs &amp; matrices</span>
-              <span class="xp-chev">+</span>
-            </button>
-            <div class="xp-body"><p>Defined test scope, designed and executed comprehensive test cases, performed defect tracking in Jira, and produced test evidence packs and traceability matrices for business sign-off.</p></div>
-          </div>
-          <div class="xp-item flip-in">
-            <button class="xp-head" type="button" aria-expanded="false">
-              <span class="xp-idx">06</span>
-              <span class="xp-label">Python automation for ISO 20022 test data &amp; message validation</span>
-              <span class="xp-chev">+</span>
-            </button>
-            <div class="xp-body"><p>Built Python utilities to automate ISO 20022 test data generation and message validation, improving team testing efficiency across concurrent scheme workstreams.</p></div>
-          </div>
-        </div>
-
-        <div class="award-glass flip-in">
-          <strong>Bright Beginners Award (Accenture – Nov 2024):</strong> Recognized for showcasing exceptional potential, commitment, and enthusiasm during the early stages of the journey at Accenture.
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================
-         CHAPTER 5: ELASTIC SKILL CONSTELLATION
-         ========================= -->
-    <section id="constellation" class="band band-constellation">
-      <div class="container">
-        <div class="band-head flip-in">
-          <span class="band-kicker">CHAPTER 05 — CAPABILITY GRAPH</span>
-          <h2 class="band-title">Skill <span class="irid">Constellation</span></h2>
-          <p class="band-sub">Switch clusters to watch capabilities re-orbit dynamically with spring motion.</p>
-        </div>
-
-        <div class="cluster-bar flip-in" id="cluster-bar">
-          <button class="cl-btn active" data-cl="iso" type="button">ISO 20022</button>
-          <button class="cl-btn" data-cl="swift" type="button">SWIFT MT</button>
-          <button class="cl-btn" data-cl="types" type="button">Payment Types</button>
-          <button class="cl-btn" data-cl="domain" type="button">Domain</button>
-          <button class="cl-btn" data-cl="testing" type="button">Testing &amp; STLC</button>
-          <button class="cl-btn" data-cl="tools" type="button">Tools &amp; Agile</button>
-        </div>
-
-        <div class="orbit-cloud flip-in" id="orbit-cloud"></div>
-      </div>
-    </section>
-
-    <!-- =========================
-         CHAPTER 6: FLIPPABLE HOLOGRAPHIC CREDENTIAL BADGES
-         ========================= -->
-    <section id="vault" class="band band-vault">
-      <div class="container">
-        <div class="band-head flip-in">
-          <span class="band-kicker">CHAPTER 06 — VERIFIED ON-RECORD</span>
-          <h2 class="band-title">Holographic <span class="irid">Credentials</span></h2>
-          <p class="band-sub">Click any card to flip in 3D and inspect issuer details.</p>
-        </div>
-
-        <div class="flip-grid">
-          <div class="flip-card flip-in" tabindex="0">
-            <div class="flip-inner">
-              <div class="flip-front holo-1">
-                <span class="issuer-chip">GOOGLE CLOUD</span>
-                <h3>Google Cloud Certified — Professional Machine Learning Engineer</h3>
-                <div class="flip-front-foot">
-                  <span class="front-date">Dec 26, 2026 – Dec 26, 2028</span>
-                  <span class="flip-hint">FLIP ↻</span>
-                </div>
-              </div>
-              <div class="flip-back">
-                <span class="back-label">CREDENTIAL • SERIES 23313</span>
-                <strong>Pooja Balasaheb Patil</strong>
-                <div class="cert-meta">
-                  <div><span>Issued</span><b>Dec 26, 2026</b></div>
-                  <div><span>Expires</span><b>Dec 26, 2028</b></div>
-                  <div><span>ID</span><b class="mono-id">451ef664…e76d5</b></div>
-                </div>
-                <div class="back-foot">
-                  <span class="verify-pill">● VERIFIED</span>
-                  <a class="verify-link" href="https://www.credly.com/badges/f2772117-6557-4365-8c53-7a6663866c46/public_url" target="_blank" rel="noopener noreferrer">Credly ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flip-card flip-in" tabindex="0">
-            <div class="flip-inner">
-              <div class="flip-front holo-2">
-                <span class="issuer-chip">ANTHROPIC</span>
-                <h3>Claude Certified Architect — Foundations</h3>
-                <div class="flip-front-foot">
-                  <span class="front-date">Dec 05, 2026 – Dec 05, 2027</span>
-                  <span class="flip-hint">FLIP ↻</span>
-                </div>
-              </div>
-              <div class="flip-back">
-                <span class="back-label">CREDENTIAL • ANTHROPIC</span>
-                <strong>Pooja Patil</strong>
-                <div class="cert-meta">
-                  <div><span>Issued</span><b>Dec 05, 2026</b></div>
-                  <div><span>Expires</span><b>Dec 05, 2027</b></div>
-                  <div><span>Badge</span><b class="mono-id">f4b1ed0d…1fc6b</b></div>
-                </div>
-                <div class="back-foot">
-                  <span class="verify-pill">● VERIFIED</span>
-                  <a class="verify-link" href="https://www.credly.com/badges/f4b1ed0d-0661-4581-86b8-4f7d1501fc6b/public_url" target="_blank" rel="noopener noreferrer">Credly ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flip-card flip-in" tabindex="0">
-            <div class="flip-inner">
-              <div class="flip-front holo-3">
-                <span class="issuer-chip">ANTHROPIC</span>
-                <h3>Claude Certified Associate — Foundations</h3>
-                <div class="flip-front-foot">
-                  <span class="front-date">Dec 05, 2026 – Dec 05, 2027</span>
-                  <span class="flip-hint">FLIP ↻</span>
-                </div>
-              </div>
-              <div class="flip-back">
-                <span class="back-label">CREDENTIAL • ANTHROPIC</span>
-                <strong>Pooja Patil</strong>
-                <div class="cert-meta">
-                  <div><span>Issued</span><b>Dec 05, 2026</b></div>
-                  <div><span>Expires</span><b>Dec 05, 2027</b></div>
-                  <div><span>Badge</span><b class="mono-id">88555ece…51e71</b></div>
-                </div>
-                <div class="back-foot">
-                  <span class="verify-pill">● VERIFIED</span>
-                  <a class="verify-link" href="https://www.credly.com/badges/88555ece-5836-4932-bc96-3a3ef7851e71/public_url" target="_blank" rel="noopener noreferrer">Credly ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flip-card flip-in" tabindex="0">
-            <div class="flip-inner">
-              <div class="flip-front holo-4">
-                <span class="issuer-chip">MICROSOFT • GH-300</span>
-                <h3>Microsoft Certification: GH-300 — GitHub Copilot</h3>
-                <div class="flip-front-foot">
-                  <span class="front-date">Jan 25, 2026 – Jan 26, 2028</span>
-                  <span class="flip-hint">FLIP ↻</span>
-                </div>
-              </div>
-              <div class="flip-back">
-                <span class="back-label">CREDENTIAL • GH-300</span>
-                <strong>Pooja Balasaheb Patil</strong>
-                <div class="cert-meta">
-                  <div><span>Earned</span><b>Jan 25, 2026</b></div>
-                  <div><span>Expires</span><b>Jan 26, 2028</b></div>
-                  <div><span>ID</span><b class="mono-id">6B2BFA3ABAE5516A</b></div>
-                  <div><span>Cert #</span><b class="mono-id">B8BSB0-C5B2FB</b></div>
-                </div>
-                <div class="back-foot">
-                  <span class="verify-pill">● VERIFIED</span>
-                  <a class="verify-link" href="https://learn.microsoft.com/en-us/users/poojabalasahebpatil-2974/credentials/6b2bfa3abae5516a" target="_blank" rel="noopener noreferrer">MS Learn ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="edu-glass-row flip-in">
-          <div class="edu-card">
-            <span class="edu-year-pill">2023</span>
-            <div>
-              <h3>M.Sc. Computer Applications</h3>
-              <p>Savitribai Phule Pune University, Pune</p>
-            </div>
-          </div>
-          <div class="edu-card">
-            <span class="edu-year-pill alt">2021</span>
-            <div>
-              <h3>B.Sc. Physics</h3>
-              <p>Savitribai Phule Pune University, Pune</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================
-         CHAPTER 7: ANIMATED LIQUID AURORA WAVE CONTACT
-         ========================= -->
-    <section id="connect" class="wave-contact">
-      <div class="waves-wrap" aria-hidden="true">
-        <svg class="wave w1" viewBox="0 0 1440 120" preserveAspectRatio="none">
-          <path d="M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 L1440,120 L0,120 Z"/>
-        </svg>
-        <svg class="wave w2" viewBox="0 0 1440 120" preserveAspectRatio="none">
-          <path d="M0,80 C300,10 600,120 900,50 C1150,0 1300,90 1440,55 L1440,120 L0,120 Z"/>
-        </svg>
+    <section class="home-hero">
+      <div class="hero-eyebrow rise-in">
+        <span class="blink-gem"></span>
+        <span>PUNE, INDIA &nbsp;•&nbsp; ACCENTURE &nbsp;•&nbsp; PAYMENTS DOMAIN</span>
       </div>
 
-      <div class="connect-inner">
-        <div class="container">
-          <span class="band-kicker light">CHAPTER 07 — OPEN CHANNEL</span>
-          <h2 class="connect-title">Let's Connect <span class="connect-glow">Today.</span></h2>
-          <p class="connect-sub">Reach out for ISO 20022 migration expertise, SWIFT MT/MX coexistence testing, or payments quality engineering opportunities.</p>
-
-          <div class="connect-cards">
-            <button class="c-btn" type="button" data-copy="hi@patilpooja.com">
-              <span>EMAIL</span>
-              <strong>hi@patilpooja.com</strong>
-            </button>
-            <button class="c-btn" type="button" data-copy="+91-7972053384">
-              <span>PHONE</span>
-              <strong>+91-7972053384</strong>
-            </button>
-            <a class="c-btn" href="https://linkedin.com/in/pooja-patil-astroline" target="_blank" rel="noopener noreferrer">
-              <span>LINKEDIN</span>
-              <strong>in/pooja-patil-astroline ↗</strong>
-            </a>
-          </div>
-
-          <footer class="web3-footer">
-            <span>© 2026 Pooja Patil • patilpooja.com</span>
-            <span>Pune, India • ISO 20022 &amp; SWIFT</span>
-          </footer>
+      <!-- Interactive Draggable 3D Protocol Cube -->
+      <div class="crystal-arena rise-in" id="crystal-arena" aria-label="Interactive draggable 3D ISO 20022 cube">
+        <div class="gyro-halo halo-a"></div>
+        <div class="gyro-halo halo-b"></div>
+        <div class="crystal-cube" id="crystal-cube">
+          <div class="face front"><span>pacs.008</span><small>ISO 20022</small></div>
+          <div class="face back"><span>MT103</span><small>SWIFT FIN</small></div>
+          <div class="face right"><span>TARGET2</span><small>EU RTGS</small></div>
+          <div class="face left"><span>CHAPS</span><small>UK RTGS</small></div>
+          <div class="face top"><span>CBPR+</span><small>SWIFT GPI</small></div>
+          <div class="face bottom"><span>Fedwire</span><small>US RTGS</small></div>
         </div>
+        <div class="arena-hint">DRAG TO SPIN 3D CUBE</div>
+      </div>
+
+      <h1 class="hero-name rise-in"><span class="chrome-text">Pooja Patil</span></h1>
+      <p class="hero-role rise-in">
+        Quality Engineering Analyst &nbsp;<span class="role-pill">ISO 20022</span>&nbsp; &amp; &nbsp;<span class="role-pill alt">SWIFT Specialist</span>
+      </p>
+      <p class="hero-copy rise-in">
+        Leading zero-regression ISO 20022 MX migrations across <strong>9 global payment schemes</strong>,
+        MT-to-MX coexistence bridges, and cross-border RTGS / ACH clearing for a British multinational corporate investment bank.
+      </p>
+
+      <div class="hero-btns rise-in">
+        <a href="payments.html" class="btn-prism">Open Payments Lab →</a>
+        <a href="credentials.html" class="btn-crystal">View Verified Certs</a>
+      </div>
+
+      <div class="stat-orbit-row rise-in">
+        <div class="stat-orb"><b class="num-roll" data-target="9">0</b><span>Global Schemes</span></div>
+        <div class="stat-orb"><b class="num-roll" data-target="2.5" data-dec="1">0</b><span>Years Exp.</span></div>
+        <div class="stat-orb"><b class="num-roll" data-target="15">0</b><span>MT &amp; MX Formats</span></div>
+        <div class="stat-orb"><b class="num-roll" data-target="4">0</b><span>Verified Certs</span></div>
+      </div>
+
+      <div class="portal-grid rise-in">
+        <a href="payments.html" class="portal-card">
+          <span>PAGE 02</span>
+          <h3>Payments Lab →</h3>
+          <p>Lifecycle gyroscope, live UK/US/EU/SG payment mesh &amp; MT ⇄ MX pipeline.</p>
+        </a>
+        <a href="experience.html" class="portal-card">
+          <span>PAGE 03</span>
+          <h3>Experience &amp; Skills →</h3>
+          <p>Accenture role ledger, Bright Beginners Award &amp; technical index.</p>
+        </a>
+        <a href="credentials.html" class="portal-card">
+          <span>PAGE 04</span>
+          <h3>Credentials &amp; Contact →</h3>
+          <p>3D flip certs with Credly &amp; MS Learn links, SPPU degrees &amp; contact.</p>
+        </a>
       </div>
     </section>
   </main>
 
-  <div class="prism-toast" id="prism-toast" role="status" aria-live="polite"></div>
+  <footer class="site-footer">
+    <span>© 2026 Pooja Patil • patilpooja.com</span>
+    <span>Pune, India • ISO 20022 &amp; SWIFT</span>
+  </footer>
+
   <script src="script.js"></script>
 </body>
 </html>

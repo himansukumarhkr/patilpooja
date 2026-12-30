@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payments Lab — Pooja Patil | patilpooja.com</title>
+  <meta name="description" content="Interactive ISO 20022 lifecycle gyroscope, global payment clearing mesh, and SWIFT MT to MX coexistence pipeline." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-veil" id="page-veil" aria-hidden="true"></div>
+
+  <div class="sculpt-bg" aria-hidden="true">
+    <svg class="sculpt-ribbon top-r" viewBox="0 0 1600 320" fill="none">
+      <path d="M-40 200 C 300 20, 680 310, 1080 120 S 1460 30, 1660 190" stroke="url(#rg1)" stroke-width="46" stroke-linecap="round" opacity="0.22"/>
+      <defs>
+        <linearGradient id="rg1" x1="0" y1="0" x2="1600" y2="0">
+          <stop offset="0%" stop-color="#2563eb"/>
+          <stop offset="50%" stop-color="#7c3aed"/>
+          <stop offset="100%" stop-color="#ff2e93"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="prism-orb-bg po-1"></div>
+    <div class="prism-orb-bg po-2"></div>
+  </div>
+
+  <header class="topbar">
+    <a href="index.html" class="tb-brand">
+      <span class="tb-cube" aria-hidden="true"></span>
+      <span>PATILPOOJA<span class="tb-dot">.COM</span></span>
+    </a>
+    <nav class="tb-links" aria-label="Primary pages">
+      <a href="index.html">Home</a>
+      <a href="payments.html" class="active">Payments Lab</a>
+      <a href="experience.html">Experience &amp; Skills</a>
+      <a href="credentials.html">Credentials &amp; Contact</a>
+    </nav>
+    <button class="tb-menu-btn" id="tb-menu-btn" type="button" aria-expanded="false" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="top-drawer" id="top-drawer" aria-label="Mobile menu">
+    <a href="index.html">Home</a>
+    <a href="payments.html" class="active">Payments Lab</a>
+    <a href="experience.html">Experience &amp; Skills</a>
+    <a href="credentials.html">Credentials &amp; Contact</a>
+  </nav>
+
+  <main>
+    <section class="page-band compact">
+      <div class="container">
+        <div class="band-head rise-in">
+          <span class="band-kicker">INTERACTIVE PAYMENTS LAB</span>
+          <h1 class="band-title">ISO 20022 &amp; <span class="irid">SWIFT Systems</span></h1>
+          <p class="band-sub">Switch between the three interactive modules below to explore Pooja's payments domain expertise.</p>
+        </div>
+
+        <div class="subtab-bar rise-in" data-group="pay" role="tablist">
+          <button class="subtab-btn active" data-subtab="panel-gyro" type="button">Lifecycle Gyroscope</button>
+          <button class="subtab-btn" data-subtab="panel-mesh" type="button">Global Payment Mesh (11)</button>
+          <button class="subtab-btn" data-subtab="panel-bridge" type="button">MT ⇄ MX Bridge Pipeline</button>
+        </div>
+
+        <!-- Panel 1: Gyroscope -->
+        <div class="subpanel active" data-group="pay" id="panel-gyro">
+          <div class="gyro-layout">
+            <div class="gyro-visual">
+              <div class="gyro-system" id="gyro-system">
+                <div class="ring-3d r1"></div>
+                <div class="ring-3d r2"></div>
+                <div class="ring-3d r3"></div>
+                <div class="gyro-core">
+                  <span class="gc-step" id="gc-step">01</span>
+                  <strong id="gc-name">INITIATION</strong>
+                </div>
+                <button class="orb-btn active" data-s="0" style="--deg:-90deg" type="button">01 Init</button>
+                <button class="orb-btn" data-s="1" style="--deg:-18deg" type="button">02 Process</button>
+                <button class="orb-btn" data-s="2" style="--deg:54deg" type="button">03 Clear</button>
+                <button class="orb-btn" data-s="3" style="--deg:126deg" type="button">04 Settle</button>
+                <button class="orb-btn" data-s="4" style="--deg:198deg" type="button">05 Reconcile</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="detail-glass">
+                <div class="dg-top">
+                  <span class="dg-index" id="dg-index">PHASE 01 / 05</span>
+                  <span class="dg-live">● ACTIVE NODE</span>
+                </div>
+                <h3 id="dg-title">Initiation</h3>
+                <p id="dg-desc">Validating corporate and bank payment initiation payloads (pain.001, MT103) for schema integrity, mandatory fields, and customer instruction accuracy.</p>
+                <div class="dg-tags" id="dg-tags">
+                  <span>pain.001</span><span>MT103</span><span>Schema Check</span>
+                </div>
+              </div>
+
+              <div class="profile-glass">
+                <h4>Professional Summary</h4>
+                <p>
+                  Quality Engineering Analyst at Accenture with 2.5 years of experience in payments domain testing for a British multinational corporate investment bank. Specialist in ISO 20022 migration testing across CHAPS, Fedwire, CHIPS, MEPS, SEPA, CBPR+, EURO1, Step1, and TARGET2. Strong knowledge of SWIFT MT and MX formats, payment transaction lifecycle, clearing and settlement mechanisms, correspondent banking concepts, and domestic and cross-border payment flows. Skilled in end-to-end STLC including test scope definition, test case design, execution, defect tracking, and test evidencing.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Global Payment Mesh -->
+        <div class="subpanel" data-group="pay" id="panel-mesh">
+          <div class="hub-bar">
+            <button class="hub-pill active" data-hub="ALL" type="button">ALL (11)</button>
+            <button class="hub-pill" data-hub="UK" type="button">UK</button>
+            <button class="hub-pill" data-hub="US" type="button">US</button>
+            <button class="hub-pill" data-hub="EU" type="button">EU</button>
+            <button class="hub-pill" data-hub="SG" type="button">SG &amp; GLOBAL</button>
+            <button class="burst-btn" id="burst-btn" type="button">⚡ Fire Packet Burst</button>
+          </div>
+
+          <div class="mesh-stage">
+            <canvas id="mesh-canvas" width="1040" height="400" aria-label="Animated global payment corridor network"></canvas>
+            <div class="mesh-overlay-labels">
+              <button class="map-node" style="left:21%;top:42%" data-node="US" type="button">
+                <span class="mn-dot"></span><strong>US</strong><small>Fedwire • CHIPS</small>
+              </button>
+              <button class="map-node" style="left:46%;top:31%" data-node="UK" type="button">
+                <span class="mn-dot"></span><strong>UK</strong><small>CHAPS • FPS</small>
+              </button>
+              <button class="map-node" style="left:55%;top:50%" data-node="EU" type="button">
+                <span class="mn-dot"></span><strong>EU</strong><small>TARGET2 • SEPA • EURO1 • Step1</small>
+              </button>
+              <button class="map-node" style="left:79%;top:62%" data-node="SG" type="button">
+                <span class="mn-dot"></span><strong>SG &amp; GLOBAL</strong><small>MEPS • CBPR+ • SWIFT GPI</small>
+              </button>
+            </div>
+            <div class="mesh-telemetry">
+              <span>PACKETS ROUTED: <b id="pkt-count">0</b></span>
+              <span>ACTIVE HUB: <b id="hub-label">ALL NETWORKS</b></span>
+            </div>
+          </div>
+
+          <div class="schemes-matrix" id="schemes-matrix"></div>
+        </div>
+
+        <!-- Panel 3: MT <-> MX Bridge -->
+        <div class="subpanel" data-group="pay" id="panel-bridge">
+          <div class="bridge-selector-row" id="bridge-selectors"></div>
+
+          <div class="bridge-deck">
+            <div class="proto-panel mt-panel">
+              <div class="pp-head">
+                <span class="pp-badge">LEGACY SWIFT MT</span>
+                <span class="pp-cat" id="pp-mt-cat">CAT 1</span>
+              </div>
+              <div class="pp-code" id="pp-mt-code">MT103</div>
+              <div class="pp-title" id="pp-mt-title">Single Customer Credit Transfer</div>
+              <p class="pp-desc" id="pp-mt-desc">Customer-originated cross-border credit transfer format undergoing MT-to-MX coexistence.</p>
+            </div>
+
+            <div class="conduit-zone">
+              <canvas id="conduit-canvas" width="200" height="110" aria-hidden="true"></canvas>
+              <button class="run-pipe-btn" id="run-pipe-btn" type="button">▶ RUN PIPELINE</button>
+            </div>
+
+            <div class="proto-panel mx-panel">
+              <div class="pp-head">
+                <span class="pp-badge mx">ISO 20022 MX</span>
+                <span class="pp-cat">XML</span>
+              </div>
+              <div class="pp-code" id="pp-mx-code">pacs.008</div>
+              <div class="pp-title" id="pp-mx-title">FI to FI Customer Credit Transfer</div>
+              <p class="pp-desc" id="pp-mx-desc">Structured XML payload verified across CBPR+, CHAPS, Fedwire, CHIPS, TARGET2, EURO1, and MEPS.</p>
+            </div>
+          </div>
+
+          <div class="consensus-bar">
+            <div class="c-node" data-c="0"><div class="c-ring"><span>01</span></div><strong>Parse</strong></div>
+            <div class="c-link"></div>
+            <div class="c-node" data-c="1"><div class="c-ring"><span>02</span></div><strong>Validate</strong></div>
+            <div class="c-link"></div>
+            <div class="c-node" data-c="2"><div class="c-ring"><span>03</span></div><strong>Map MT⇄MX</strong></div>
+            <div class="c-link"></div>
+            <div class="c-node" data-c="3"><div class="c-ring"><span>04</span></div><strong>UETR Route</strong></div>
+            <div class="c-link"></div>
+            <div class="c-node" data-c="4"><div class="c-ring"><span>05</span></div><strong>Verified</strong></div>
+          </div>
+
+          <div class="live-stream-box">
+            <span class="stream-prefix">LIVE&gt;</span>
+            <span id="stream-text">Select any message pair and click RUN PIPELINE to simulate Python validation &amp; coexistence checks.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Pooja Patil • patilpooja.com</span>
+    <span>Pune, India • ISO 20022 &amp; SWIFT</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
