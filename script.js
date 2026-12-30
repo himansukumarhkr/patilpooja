@@ -497,22 +497,25 @@
     const closeModal = () => {
       certModal.classList.remove('open');
       certModal.setAttribute('aria-hidden', 'true');
-      mBody.innerHTML = '';
+      setTimeout(() => {
+        if (!certModal.classList.contains('open')) mBody.innerHTML = '';
+      }, 360);
     };
 
-    document.querySelectorAll('[data-cert-src]').forEach(btn => {
+    document.querySelectorAll('[data-cert-img]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const src = btn.dataset.certSrc;
-        const type = btn.dataset.certType;
+        const imgSrc = btn.dataset.certImg;
+        const fileSrc = btn.dataset.certFile || imgSrc;
         mTitle.textContent = btn.dataset.certTitle;
-        mOpen.href = src;
+        mOpen.href = fileSrc;
+        mOpen.textContent = fileSrc.endsWith('.pdf') ? 'Open PDF ↗' : 'Open File ↗';
         mVerify.href = btn.dataset.certVerify;
-        mBody.innerHTML = type === 'img'
-          ? `<img src="${src}" alt="${btn.dataset.certTitle}" />`
-          : `<iframe src="${src}#view=FitH" title="${btn.dataset.certTitle}"></iframe>`;
-        certModal.classList.add('open');
-        certModal.setAttribute('aria-hidden', 'false');
+        mBody.innerHTML = `<img src="${imgSrc}" alt="${btn.dataset.certTitle}" />`;
+        requestAnimationFrame(() => {
+          certModal.classList.add('open');
+          certModal.setAttribute('aria-hidden', 'false');
+        });
       });
     });
 
