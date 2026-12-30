@@ -96,11 +96,13 @@ main { flex: 1; position: relative; z-index: 2; }
   font-size: 0.96rem;
   letter-spacing: 0.04em;
 }
-.tb-cube {
-  width: 18px; height: 18px; border-radius: 5px;
-  background: var(--grad-irid);
-  background-size: 200% 200%;
-  animation: gradShift 5s ease infinite, spinSlow 12s linear infinite;
+.tb-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
 }
 .tb-dot { color: var(--violet); }
 
