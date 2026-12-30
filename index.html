@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pooja Patil — ISO 20022 &amp; SWIFT Quality Engineering Analyst</title>
+  <meta name="description" content="Portfolio of Pooja Patil — Quality Engineering Analyst at Accenture specializing in Payments Domain, ISO 20022 MX Migration, SWIFT MT/MX Coexistence, and Global Payment Schemes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://patilpooja.com/" />
+  <meta property="og:title" content="Pooja Patil — Payments Domain | ISO 20022 & SWIFT Specialist" />
+  <meta property="og:description" content="Quality Engineering Analyst at Accenture. End-to-end ISO 20022 migration testing across CHAPS, Fedwire, CHIPS, MEPS, SEPA, CBPR+, EURO1, Step1, and TARGET2." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Web3 Background -->
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora-blob blob-cyan"></div>
+    <div class="aurora-blob blob-violet"></div>
+    <div class="aurora-blob blob-magenta"></div>
+  </div>
+  <div class="cyber-grid" aria-hidden="true"></div>
+  <canvas id="network-canvas" aria-hidden="true"></canvas>
+  <div class="scroll-laser" id="scroll-laser" aria-hidden="true"></div>
+
+  <!-- Custom Neon Cursor -->
+  <div class="neon-cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="neon-cursor-halo" id="cursor-halo" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="glass-nav" id="navbar">
+    <div class="container nav-content">
+      <a href="#hero" class="nav-brand magnetic">
+        <span class="brand-glyph">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <polygon points="14,2 25,8 25,20 14,26 3,20 3,8" stroke="url(#grad-hex)" stroke-width="2" fill="rgba(0,245,255,0.08)" />
+            <circle cx="14" cy="14" r="4" fill="#00f5ff" />
+            <defs>
+              <linearGradient id="grad-hex" x1="0" y1="0" x2="28" y2="28">
+                <stop offset="0%" stop-color="#00f5ff" />
+                <stop offset="100%" stop-color="#a855f7" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">PATIL<span class="accent-cyan">.</span>POOJA</span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Main navigation">
+        <a href="#about" class="nav-link">Overview</a>
+        <a href="#bridge" class="nav-link">MT↔MX Bridge</a>
+        <a href="#schemes" class="nav-link">Schemes</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#certifications" class="nav-link">Vault</a>
+        <a href="#contact" class="nav-cta magnetic">Connect</a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>PUNE, INDIA • ACCENTURE • ISO 20022 &amp; SWIFT</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="scramble-text" data-value="POOJA PATIL">POOJA PATIL</span>
+          </h1>
+          <p class="hero-subtitle">
+            Quality Engineering Analyst <span class="sep">|</span>
+            <span class="gradient-text">Payments Domain</span> <span class="sep">|</span>
+            ISO 20022 &amp; SWIFT Specialist
+          </p>
+          <p class="hero-summary">
+            Architecting zero-regression quality assurance across <strong>9 global payment schemes</strong>,
+            MT-to-MX coexistence bridges, and cross-border RTGS / ACH settlement rails for a British multinational corporate investment bank.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#bridge" class="btn-cyber primary magnetic">
+              <span>Launch MT↔MX Bridge</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#contact" class="btn-cyber ghost magnetic">
+              <span>Get in Touch</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-card tilt-card">
+              <span class="metric-num" data-count="9">0</span>
+              <span class="metric-label">Global Schemes</span>
+            </div>
+            <div class="metric-card tilt-card">
+              <span class="metric-num" data-count="2.5" data-decimals="1">0</span>
+              <span class="metric-label">Years Experience</span>
+            </div>
+            <div class="metric-card tilt-card">
+              <span class="metric-num" data-count="15">0</span>
+              <span class="metric-label">MT &amp; MX Specs</span>
+            </div>
+            <div class="metric-card tilt-card">
+              <span class="metric-num" data-count="4">0</span>
+              <span class="metric-label">AI &amp; Cloud Certs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Web3 Protocol Orb -->
+        <div class="hero-visual reveal">
+          <div class="orb-scene" id="orb-scene">
+            <div class="orb-core">
+              <div class="core-inner">
+                <span class="core-tag">ISO 20022</span>
+                <span class="core-sub">MX ⇄ MT</span>
+                <span class="core-pulse">LIVE</span>
+              </div>
+            </div>
+            <div class="orbit ring-1"></div>
+            <div class="orbit ring-2"></div>
+            <div class="orbit ring-3"></div>
+            <div class="orbit-node node-1">pacs.008</div>
+            <div class="orbit-node node-2">MT103</div>
+            <div class="orbit-node node-3">TARGET2</div>
+            <div class="orbit-node node-4">CHAPS</div>
+            <div class="orbit-node node-5">CBPR+</div>
+            <div class="orbit-node node-6">Fedwire</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Protocol Ticker -->
+    <div class="protocol-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>pacs.008</span><span class="dot">✦</span>
+        <span>pacs.009</span><span class="dot">✦</span>
+        <span>pacs.002</span><span class="dot">✦</span>
+        <span>camt.053</span><span class="dot">✦</span>
+        <span>camt.054</span><span class="dot">✦</span>
+        <span>camt.056</span><span class="dot">✦</span>
+        <span>pain.001</span><span class="dot">✦</span>
+        <span>pain.002</span><span class="dot">✦</span>
+        <span>MT103</span><span class="dot">✦</span>
+        <span>MT202 COV</span><span class="dot">✦</span>
+        <span>MT900</span><span class="dot">✦</span>
+        <span>MT910</span><span class="dot">✦</span>
+        <span>MT940</span><span class="dot">✦</span>
+        <span>MT950</span><span class="dot">✦</span>
+        <span>SWIFT GPI</span><span class="dot">✦</span>
+        <span>UETR</span><span class="dot">✦</span>
+        <!-- Duplicate for seamless loop -->
+        <span>pacs.008</span><span class="dot">✦</span>
+        <span>pacs.009</span><span class="dot">✦</span>
+        <span>pacs.002</span><span class="dot">✦</span>
+        <span>camt.053</span><span class="dot">✦</span>
+        <span>camt.054</span><span class="dot">✦</span>
+        <span>camt.056</span><span class="dot">✦</span>
+        <span>pain.001</span><span class="dot">✦</span>
+        <span>pain.002</span><span class="dot">✦</span>
+        <span>MT103</span><span class="dot">✦</span>
+        <span>MT202 COV</span><span class="dot">✦</span>
+        <span>MT900</span><span class="dot">✦</span>
+        <span>MT910</span><span class="dot">✦</span>
+        <span>MT940</span><span class="dot">✦</span>
+        <span>MT950</span><span class="dot">✦</span>
+        <span>SWIFT GPI</span><span class="dot">✦</span>
+        <span>UETR</span><span class="dot">✦</span>
+      </div>
+    </div>
+
+    <!-- About / Summary Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">// 01. PROFILE</span>
+          <h2 class="section-title">Precision Payments <span class="gradient-text">Engineering</span></h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="glass-card bento-wide spotlight-card reveal">
+            <h3 class="card-heading">Professional Summary</h3>
+            <p class="card-text">
+              Quality Engineering Analyst at Accenture with 2.5 years of experience in payments domain testing for a British multinational corporate investment bank. Specialist in ISO 20022 migration testing across CHAPS, Fedwire, CHIPS, MEPS, SEPA, CBPR+, EURO1, Step1, and TARGET2. Strong knowledge of SWIFT MT and MX formats, payment transaction lifecycle, clearing and settlement mechanisms, correspondent banking concepts, and domestic and cross-border payment flows. Skilled in end-to-end STLC including test scope definition, test case design, execution, defect tracking, and test evidencing.
+            </p>
+            <div class="chip-row">
+              <span class="chip cyan">RTGS</span>
+              <span class="chip violet">ACH / Batch</span>
+              <span class="chip magenta">DNS</span>
+              <span class="chip emerald">Nostro &amp; Vostro</span>
+              <span class="chip cyan">UETR Tracking</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card reveal">
+            <h3 class="card-heading">Core Methodologies</h3>
+            <ul class="neon-list">
+              <li>Functional, Integration &amp; Regression Testing</li>
+              <li>End-to-End &amp; Coexistence Testing (MT → MX)</li>
+              <li>Test Scope Definition &amp; Traceability Matrix</li>
+              <li>Defect Tracking, Evidencing &amp; Business Sign-off</li>
+              <li>STLC • SDLC • Agile • Scrum</li>
+            </ul>
+          </article>
+
+          <article class="glass-card spotlight-card reveal">
+            <h3 class="card-heading">Tools &amp; Automation</h3>
+            <div class="tool-grid">
+              <div class="tool-pill">Python</div>
+              <div class="tool-pill">Jira</div>
+              <div class="tool-pill">IntelliJ IDEA</div>
+              <div class="tool-pill">GitLab</div>
+              <div class="tool-pill">MS Excel</div>
+            </div>
+            <p class="card-text muted small" style="margin-top:14px;">
+              Built Python utilities to automate ISO 20022 test data generation and message validation across concurrent scheme workstreams.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive MT <-> MX Coexistence Bridge -->
+    <section id="bridge" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">// 02. INTERACTIVE PROTOCOL SIMULATOR</span>
+          <h2 class="section-title">SWIFT MT <span class="accent-cyan">⇄</span> ISO 20022 <span class="gradient-text">MX Bridge</span></h2>
+          <p class="section-desc">Select any legacy MT or modern MX message to simulate coexistence packet translation and view schema specs.</p>
+        </div>
+
+        <div class="bridge-panel glass-card reveal">
+          <div class="bridge-selectors">
+            <div class="selector-group">
+              <span class="group-label">SWIFT MT (Legacy)</span>
+              <div class="msg-buttons" id="mt-buttons"></div>
+            </div>
+            <div class="selector-group">
+              <span class="group-label">ISO 20022 MX (Modern)</span>
+              <div class="msg-buttons" id="mx-buttons"></div>
+            </div>
+          </div>
+
+          <div class="bridge-visualizer" id="bridge-visualizer">
+            <div class="packet-node" id="node-source">
+              <span class="node-badge">SWIFT MT</span>
+              <span class="node-code" id="src-code">MT103</span>
+              <span class="node-name" id="src-name">Single Customer Credit Transfer</span>
+            </div>
+
+            <div class="packet-conduit">
+              <div class="conduit-line"></div>
+              <div class="packet-pulse" id="packet-pulse"></div>
+              <span class="conduit-label">COEXISTENCE MAPPING</span>
+            </div>
+
+            <div class="packet-node mx-node" id="node-target">
+              <span class="node-badge violet">ISO 20022 MX</span>
+              <span class="node-code" id="tgt-code">pacs.008</span>
+              <span class="node-name" id="tgt-name">FI to FI Customer Credit Transfer</span>
+            </div>
+          </div>
+
+          <div class="bridge-details">
+            <div class="detail-item">
+              <span class="detail-label">DOMAIN ROLE</span>
+              <span class="detail-val" id="bridge-role">Customer cross-border &amp; high-value credit transfer instruction</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">ACTIVE SCHEMES</span>
+              <span class="detail-val" id="bridge-schemes">CBPR+, CHAPS, Fedwire, CHIPS, TARGET2, EURO1, MEPS</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">QA STATUS</span>
+              <span class="detail-val status-ok" id="bridge-status">● Zero Regression Verified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Payment Schemes Grid -->
+    <section id="schemes" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">// 03. GLOBAL CLEARING RAILS</span>
+          <h2 class="section-title">Payment Schemes <span class="gradient-text">Matrix</span></h2>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter payment schemes by region">
+          <button class="filter-btn active" data-filter="all">All (11)</button>
+          <button class="filter-btn" data-filter="UK">UK</button>
+          <button class="filter-btn" data-filter="US">US</button>
+          <button class="filter-btn" data-filter="EU">EU</button>
+          <button class="filter-btn" data-filter="SG">SG &amp; Global</button>
+        </div>
+
+        <div class="schemes-grid" id="schemes-grid"></div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">// 04. CAREER PROTOCOL</span>
+          <h2 class="section-title">Professional <span class="gradient-text">Experience</span></h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-spine">
+            <div class="timeline-progress" id="timeline-progress"></div>
+          </div>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-node"></div>
+            <div class="glass-card spotlight-card timeline-card">
+              <div class="timeline-top">
+                <div>
+                  <h3 class="company-name">Accenture</h3>
+                  <p class="role-line">Quality Engineering Analyst <span class="date-tag">Jun 2026 – Present</span></p>
+                  <p class="role-line secondary">Associate Quality Engineer <span class="date-tag">May 2024 – Jun 2026</span></p>
+                </div>
+                <div class="timeline-meta">
+                  <span class="meta-pill">Pune, India</span>
+                  <span class="meta-pill cyan">May 2024 – Present</span>
+                </div>
+              </div>
+
+              <div class="client-banner">
+                <strong>Client:</strong> British Multinational Corporate Investment Bank &nbsp;•&nbsp; Payments Domain
+                <div class="focus-tags">ISO 20022 MX Migration • SWIFT MT/MX Coexistence • RTGS &amp; ACH Clearing • Python • Jira • GitLab</div>
+              </div>
+
+              <ul class="exp-bullets">
+                <li>Led end-to-end ISO 20022 MX migration testing across 9 global payment schemes — CHAPS, Fedwire, CHIPS, MEPS, SEPA, CBPR+, EURO1, Step1, and TARGET2 — covering UK, US, Singapore, and EU jurisdictions.</li>
+                <li>Validated ISO 20022 message types (pacs.008, pacs.009, pacs.002, camt.053/054/056, pain.001/002) and performed MT-to-MX coexistence testing for SWIFT MT103, MT202, MT900, MT940 series with zero regression impact.</li>
+                <li>Tested complete payment transaction lifecycle — initiation, processing, clearing, settlement, and reconciliation — across high-value RTGS and low-value ACH payment types, including cross-border international payment flows.</li>
+                <li>Validated clearing and settlement mechanisms (RTGS and DNS), correspondent banking flows (Nostro and Vostro accounts), and CBPR+ SWIFT GPI routing with UETR end-to-end tracking.</li>
+                <li>Defined test scope, designed and executed comprehensive test cases, performed defect tracking in Jira, and produced test evidence packs and traceability matrices for business sign-off.</li>
+                <li>Built Python utilities to automate ISO 20022 test data generation and message validation, improving team testing efficiency across concurrent scheme workstreams.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications Vault, Awards & Education -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">// 05. VERIFIED CREDENTIALS</span>
+          <h2 class="section-title">Certifications <span class="gradient-text">Vault</span></h2>
+        </div>
+
+        <div class="certs-grid">
+          <article class="holo-card reveal">
+            <div class="holo-glare"></div>
+            <span class="cert-issuer google">Google</span>
+            <h3 class="cert-title">Google Cloud Certified - Professional Machine Learning Engineer</h3>
+            <span class="cert-badge">VERIFIED</span>
+          </article>
+
+          <article class="holo-card reveal">
+            <div class="holo-glare"></div>
+            <span class="cert-issuer anthropic">Anthropic</span>
+            <h3 class="cert-title">Claude Certified Architect - Foundations</h3>
+            <span class="cert-badge">VERIFIED</span>
+          </article>
+
+          <article class="holo-card reveal">
+            <div class="holo-glare"></div>
+            <span class="cert-issuer anthropic">Anthropic</span>
+            <h3 class="cert-title">Claude Certified Associate - Foundations</h3>
+            <span class="cert-badge">VERIFIED</span>
+          </article>
+
+          <article class="holo-card reveal">
+            <div class="holo-glare"></div>
+            <span class="cert-issuer microsoft">Microsoft</span>
+            <h3 class="cert-title">Microsoft Certification: 300 - GitHub Copilot</h3>
+            <span class="cert-badge">VERIFIED</span>
+          </article>
+        </div>
+
+        <!-- Honors & Education Split -->
+        <div class="split-cards">
+          <article class="glass-card spotlight-card award-card reveal">
+            <span class="section-kicker">// HONORS &amp; AWARDS</span>
+            <h3 class="card-heading">Bright Beginners Award</h3>
+            <p class="award-meta">Accenture • Nov 2024</p>
+            <p class="card-text">
+              Recognized for showcasing exceptional potential, commitment, and enthusiasm during the early stages of the journey at Accenture.
+            </p>
+          </article>
+
+          <article class="glass-card spotlight-card reveal">
+            <span class="section-kicker">// EDUCATION</span>
+            <div class="edu-item">
+              <div class="edu-year">2023</div>
+              <div>
+                <h3 class="edu-degree">M.Sc. Computer Applications</h3>
+                <p class="edu-school">Savitribai Phule Pune University, Pune</p>
+              </div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-year">2021</div>
+              <div>
+                <h3 class="edu-degree">B.Sc. Physics</h3>
+                <p class="edu-school">Savitribai Phule Pune University, Pune</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-box glass-card reveal">
+          <span class="section-kicker">// 06. ESTABLISH CONNECTION</span>
+          <h2 class="section-title">Let's Build Resilient <span class="gradient-text">Payment Systems</span></h2>
+          <p class="section-desc">Available for ISO 20022 migration leadership, SWIFT coexistence architecture, and payments quality engineering opportunities.</p>
+
+          <div class="contact-grid">
+            <button class="contact-chip magnetic" type="button" data-copy="hi@patilpooja.com">
+              <span class="chip-k">EMAIL</span>
+              <span class="chip-v">hi@patilpooja.com</span>
+            </button>
+            <button class="contact-chip magnetic" type="button" data-copy="+91-7972053384">
+              <span class="chip-k">PHONE</span>
+              <span class="chip-v">+91-7972053384</span>
+            </button>
+            <a class="contact-chip magnetic" href="https://linkedin.com/in/pooja-patil-astroline" target="_blank" rel="noopener noreferrer">
+              <span class="chip-k">LINKEDIN</span>
+              <span class="chip-v">in/pooja-patil-astroline</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Pooja Patil • patilpooja.com</span>
+      <span class="footer-tag">PUNE, INDIA • ISO 20022 &amp; SWIFT</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
