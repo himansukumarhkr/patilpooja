@@ -658,7 +658,6 @@
   const certModal = document.getElementById('cert-modal');
   if (certModal) {
     const mTitle = document.getElementById('cert-modal-title');
-    const mOpen = document.getElementById('cert-modal-open');
     const mVerify = document.getElementById('cert-modal-verify');
     const mBody = document.getElementById('cert-modal-body');
     const mClose = document.getElementById('cert-modal-close');
@@ -675,10 +674,7 @@
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const imgSrc = btn.dataset.certImg;
-        const fileSrc = btn.dataset.certFile || imgSrc;
         mTitle.textContent = btn.dataset.certTitle;
-        mOpen.href = fileSrc;
-        mOpen.textContent = fileSrc.endsWith('.pdf') ? 'Open PDF ↗' : 'Open File ↗';
         mVerify.href = btn.dataset.certVerify;
         mBody.innerHTML = `<img src="${imgSrc}" alt="${btn.dataset.certTitle}" />`;
         requestAnimationFrame(() => {
