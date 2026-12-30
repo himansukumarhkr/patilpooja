@@ -311,20 +311,55 @@
     });
   }
 
-  /* 11. Credentials Page: 3D Flip Cards */
+  /* 11. Credentials Page: 3D Flip Cards & Certificate Modal */
   document.querySelectorAll('.flip-card').forEach(card => {
     card.addEventListener('click', (e) => {
-      if (e.target.closest('a')) return;
+      if (e.target.closest('a, button')) return;
       card.classList.toggle('flipped');
     });
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
-        if (document.activeElement && document.activeElement.closest('a')) return;
+        if (document.activeElement && document.activeElement.closest('a, button')) return;
         e.preventDefault();
         card.classList.toggle('flipped');
       }
     });
   });
+
+  const certModal = document.getElementById('cert-modal');
+  if (certModal) {
+    const mTitle = document.getElementById('cert-modal-title');
+    const mOpen = document.getElementById('cert-modal-open');
+    const mVerify = document.getElementById('cert-modal-verify');
+    const mBody = document.getElementById('cert-modal-body');
+    const mClose = document.getElementById('cert-modal-close');
+
+    const closeModal = () => {
+      certModal.classList.remove('open');
+      certModal.setAttribute('aria-hidden', 'true');
+      mBody.innerHTML = '';
+    };
+
+    document.querySelectorAll('[data-cert-src]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const src = btn.dataset.certSrc;
+        const type = btn.dataset.certType;
+        mTitle.textContent = btn.dataset.certTitle;
+        mOpen.href = src;
+        mVerify.href = btn.dataset.certVerify;
+        mBody.innerHTML = type === 'img'
+          ? `<img src="${src}" alt="${btn.dataset.certTitle}" />`
+          : `<iframe src="${src}#view=FitH" title="${btn.dataset.certTitle}"></iframe>`;
+        certModal.classList.add('open');
+        certModal.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    mClose.addEventListener('click', closeModal);
+    certModal.addEventListener('click', (e) => { if (e.target === certModal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  }
 
   /* 12. Copy Toast (NO spark burst) */
   const toast = document.getElementById('prism-toast');
