@@ -473,9 +473,16 @@
 
   /* 11. Chapter 6: 3D Flip Credentials */
   document.querySelectorAll('.flip-card').forEach(card => {
-    card.addEventListener('click', () => card.classList.toggle('flipped'));
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      card.classList.toggle('flipped');
+    });
     card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('flipped'); }
+      if (e.key === 'Enter' || e.key === ' ') {
+        if (document.activeElement && document.activeElement.closest('a')) return;
+        e.preventDefault();
+        card.classList.toggle('flipped');
+      }
     });
   });
 
