@@ -1,389 +1,357 @@
 (() => {
   'use strict';
 
-  /* 1. Interactive Neural Payment Network Canvas */
-  const canvas = document.getElementById('network-canvas');
+  /* 1. Editorial Curtain Split Reveal */
+  const curtain = document.getElementById('curtain');
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      curtain.classList.add('open');
+      document.body.classList.add('revealed');
+      setTimeout(() => { curtain.style.display = 'none'; }, 900);
+    }, 520);
+  });
+
+  /* 2. Soft Bright Floating Paper Confetti Canvas (Zero Mouse Circle) */
+  const canvas = document.getElementById('paper-canvas');
   const ctx = canvas.getContext('2d');
-  let width, height, particles = [];
-  const mouse = { x: null, y: null, radius: 140 };
-  const ripples = [];
+  let W, H, shapes = [];
+  const palette = ['rgba(255,77,45,0.16)', 'rgba(29,78,216,0.14)', 'rgba(245,183,0,0.18)', 'rgba(15,157,107,0.14)'];
 
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
+  function sizeCanvas() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
   }
-  window.addEventListener('resize', resize);
-  resize();
+  sizeCanvas();
+  window.addEventListener('resize', sizeCanvas);
 
-  class Particle {
-    constructor() {
-      this.x = Math.random() * width;
-      this.y = Math.random() * height;
-      this.vx = (Math.random() - 0.5) * 0.55;
-      this.vy = (Math.random() - 0.5) * 0.55;
-      this.size = Math.random() * 2 + 1;
-      this.hue = Math.random() > 0.5 ? '#00f5ff' : '#a855f7';
-    }
-    update() {
-      this.x += this.vx;
-      this.y += this.vy;
-      if (this.x < 0 || this.x > width) this.vx *= -1;
-      if (this.y < 0 || this.y > height) this.vy *= -1;
+  for (let i = 0; i < 22; i++) {
+    shapes.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 8 + Math.random() * 18,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.25,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.008,
+      type: i % 3,
+      col: palette[i % palette.length]
+    });
+  }
 
-      if (mouse.x !== null) {
-        const dx = mouse.x - this.x;
-        const dy = mouse.y - this.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < mouse.radius && dist > 0) {
-          const force = (mouse.radius - dist) / mouse.radius;
-          this.x -= (dx / dist) * force * 2.2;
-          this.y -= (dy / dist) * force * 2.2;
-        }
+  function drawPaper() {
+    ctx.clearRect(0, 0, W, H);
+    shapes.forEach(s => {
+      s.x += s.vx; s.y += s.vy; s.rot += s.vr;
+      if (s.x < -30) s.x = W + 30;
+      if (s.x > W + 30) s.x = -30;
+      if (s.y < -30) s.y = H + 30;
+      if (s.y > H + 30) s.y = -30;
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(s.rot);
+      ctx.fillStyle = s.col;
+      if (s.type === 0) {
+        ctx.beginPath(); ctx.arc(0, 0, s.r * 0.65, 0, Math.PI * 2); ctx.fill();
+      } else if (s.type === 1) {
+        ctx.fillRect(-s.r / 2, -s.r / 2, s.r, s.r * 0.45);
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(0, -s.r * 0.7);
+        ctx.lineTo(s.r * 0.65, s.r * 0.5);
+        ctx.lineTo(-s.r * 0.65, s.r * 0.5);
+        ctx.closePath();
+        ctx.fill();
       }
-    }
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = this.hue;
-      ctx.fill();
-    }
+      ctx.restore();
+    });
+    requestAnimationFrame(drawPaper);
   }
+  drawPaper();
 
-  function initParticles() {
-    particles = [];
-    const count = Math.min(85, Math.floor((width * height) / 17000));
-    for (let i = 0; i < count; i++) particles.push(new Particle());
-  }
-  initParticles();
+  /* 3. Masthead, Menu & Parallax + Active Chapter Rail */
+  const masthead = document.getElementById('masthead');
+  const menuBtn = document.getElementById('menu-trigger');
+  const fullMenu = document.getElementById('full-menu');
+  const parallaxEls = document.querySelectorAll('[data-parallax]');
+  const driftEls = document.querySelectorAll('.kinetic-drift');
+  const sections = [...document.querySelectorAll('main > section')];
+  const dots = [...document.querySelectorAll('.rail-dot')];
 
-  function animateCanvas() {
-    ctx.clearRect(0, 0, width, height);
-
-    for (let i = 0; i < particles.length; i++) {
-      particles[i].update();
-      particles[i].draw();
-      for (let j = i + 1; j < particles.length; j++) {
-        const dist = Math.hypot(particles[i].x - particles[j].x, particles[i].y - particles[j].y);
-        if (dist < 130) {
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(0, 245, 255, ${(1 - dist / 130) * 0.16})`;
-          ctx.lineWidth = 0.8;
-          ctx.stroke();
-        }
-      }
-    }
-
-    for (let r = ripples.length - 1; r >= 0; r--) {
-      const rp = ripples[r];
-      rp.radius += 3.5;
-      rp.alpha -= 0.018;
-      if (rp.alpha <= 0) { ripples.splice(r, 1); continue; }
-      ctx.beginPath();
-      ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(0, 245, 255, ${rp.alpha})`;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-    }
-
-    requestAnimationFrame(animateCanvas);
-  }
-  animateCanvas();
-
-  window.addEventListener('click', (e) => {
-    ripples.push({ x: e.clientX, y: e.clientY, radius: 6, alpha: 0.65 });
+  menuBtn.addEventListener('click', () => {
+    const open = fullMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+    fullMenu.setAttribute('aria-hidden', !open);
   });
-
-  /* 2. Custom Neon Cursor */
-  const dot = document.getElementById('cursor-dot');
-  const halo = document.getElementById('cursor-halo');
-  let hx = 0, hy = 0;
-  window.addEventListener('mousemove', (e) => {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-    dot.style.opacity = '1';
-    halo.style.opacity = '1';
-    dot.style.left = `${e.clientX}px`;
-    dot.style.top = `${e.clientY}px`;
-  });
-
-  function animateHalo() {
-    if (mouse.x !== null) {
-      hx += (mouse.x - hx) * 0.16;
-      hy += (mouse.y - hy) * 0.16;
-      halo.style.left = `${hx}px`;
-      halo.style.top = `${hy}px`;
-    }
-    requestAnimationFrame(animateHalo);
-  }
-  animateHalo();
-
-  /* 3. Scroll Laser & Nav & Timeline Progress */
-  const scrollLaser = document.getElementById('scroll-laser');
-  const navbar = document.getElementById('navbar');
-  const timelineProgress = document.getElementById('timeline-progress');
+  fullMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    fullMenu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    fullMenu.setAttribute('aria-hidden', 'true');
+  }));
 
   window.addEventListener('scroll', () => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    scrollLaser.style.width = `${pct}%`;
-    navbar.classList.toggle('scrolled', scrollTop > 40);
-    if (timelineProgress) {
-      timelineProgress.style.height = `${Math.min(100, Math.max(0, (pct - 35) * 2.6))}%`;
-    }
-  });
+    const y = window.scrollY;
+    masthead.classList.toggle('stuck', y > 24);
+    parallaxEls.forEach(el => {
+      const rate = parseFloat(el.dataset.parallax);
+      el.style.transform = `translateY(${y * rate}px)`;
+    });
+    driftEls.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      const offset = (rect.top - window.innerHeight * 0.5) * 0.04;
+      el.style.transform = `translateX(${Math.max(-24, Math.min(24, offset))}px)`;
+    });
+    let current = 0;
+    sections.forEach((sec, idx) => {
+      if (sec.getBoundingClientRect().top < window.innerHeight * 0.45) current = idx;
+    });
+    dots.forEach((d, idx) => d.classList.toggle('active', idx === current));
+  }, { passive: true });
 
-  /* 4. Mobile Nav */
-  const navToggle = document.getElementById('nav-toggle');
-  const navMenu = document.getElementById('nav-menu');
-  navToggle.addEventListener('click', () => {
-    const open = navMenu.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', open);
-  });
-  navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
-
-  /* 5. Scramble-Decode Hero Title */
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%*';
-  const scrambleEl = document.querySelector('.scramble-text');
-  function runScramble(el) {
-    const target = el.dataset.value;
-    let iter = 0;
-    const timer = setInterval(() => {
-      el.textContent = target.split('').map((ch, idx) => {
-        if (ch === ' ') return ' ';
-        if (idx < iter) return target[idx];
-        return chars[Math.floor(Math.random() * chars.length)];
-      }).join('');
-      iter += 0.45;
-      if (iter >= target.length) {
-        el.textContent = target;
-        clearInterval(timer);
-      }
-    }, 35);
-  }
-  if (scrambleEl) {
-    runScramble(scrambleEl);
-    scrambleEl.addEventListener('mouseenter', () => runScramble(scrambleEl));
-  }
-
-  /* 6. Reveal on Scroll & Animated Counters */
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+  /* 4. Count-Up Numbers & Scroll Reveals */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
       }
     });
   }, { threshold: 0.14 });
-  reveals.forEach(el => observer.observe(el));
+  document.querySelectorAll('.reveal-up').forEach(el => io.observe(el));
 
-  document.querySelectorAll('.metric-num').forEach(el => {
-    const target = parseFloat(el.dataset.count);
-    const decimals = parseInt(el.dataset.decimals || '0', 10);
-    let current = 0;
-    const step = target / 35;
-    const timer = setInterval(() => {
-      current += step;
-      if (current >= target) {
-        el.textContent = target.toFixed(decimals);
-        clearInterval(timer);
-      } else {
-        el.textContent = current.toFixed(decimals);
-      }
-    }, 30);
-  });
-
-  /* 7. Spotlight & 3D Tilt Cards */
-  document.querySelectorAll('.spotlight-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseFloat(el.dataset.to);
+      const dec = parseInt(el.dataset.dec || '0', 10);
+      let start = 0;
+      const t = setInterval(() => {
+        start += target / 30;
+        if (start >= target) { el.textContent = target.toFixed(dec); clearInterval(t); }
+        else el.textContent = start.toFixed(dec);
+      }, 32);
+      countObserver.unobserve(el);
     });
-  });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.count-up').forEach(el => countObserver.observe(el));
 
-  document.querySelectorAll('.holo-card, .tilt-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(700px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-3px)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
-
-  /* 8. Interactive MT <-> MX Coexistence Bridge */
-  const mappings = [
-    {
-      mt: 'MT103', mtName: 'Single Customer Credit Transfer',
-      mx: 'pacs.008', mxName: 'FI to FI Customer Credit Transfer',
-      role: 'Cross-border & high-value customer credit transfer instruction',
-      schemes: 'CBPR+, CHAPS, Fedwire, CHIPS, TARGET2, EURO1, MEPS'
-    },
-    {
-      mt: 'MT202', mtName: 'General Financial Institution Transfer',
-      mx: 'pacs.009', mxName: 'Financial Institution Credit Transfer',
-      role: 'Bank-to-bank liquidity & treasury settlement instruction',
-      schemes: 'CBPR+, CHAPS, Fedwire, CHIPS, TARGET2, MEPS'
-    },
-    {
-      mt: 'MT202 COV', mtName: 'Cover Payment Transfer',
-      mx: 'pacs.009', mxName: 'FI Credit Transfer (COV)',
-      role: 'Correspondent banking cover payment linked to customer transfer',
-      schemes: 'CBPR+, SWIFT GPI'
-    },
-    {
-      mt: 'MT900', mtName: 'Confirmation of Debit',
-      mx: 'camt.054', mxName: 'Bank to Customer Debit/Credit Notification',
-      role: 'Real-time intraday debit notification for Nostro/Vostro accounts',
-      schemes: 'CBPR+, TARGET2, CHAPS, MEPS'
-    },
-    {
-      mt: 'MT910', mtName: 'Confirmation of Credit',
-      mx: 'camt.054', mxName: 'Bank to Customer Debit/Credit Notification',
-      role: 'Real-time intraday credit notification & liquidity reconciliation',
-      schemes: 'CBPR+, TARGET2, CHAPS, MEPS'
-    },
-    {
-      mt: 'MT940', mtName: 'Customer Statement Message',
-      mx: 'camt.053', mxName: 'Bank to Customer Statement',
-      role: 'End-of-day account statement for corporate & bank reconciliation',
-      schemes: 'CBPR+, SEPA, TARGET2'
-    },
-    {
-      mt: 'MT950', mtName: 'Statement Message',
-      mx: 'camt.053', mxName: 'Bank to Customer Statement',
-      role: 'Interbank account statement for Nostro/Vostro balance confirmation',
-      schemes: 'CBPR+, SWIFT GPI'
-    },
-    {
-      mt: 'ACK / NACK', mtName: 'Payment Status Feedback',
-      mx: 'pacs.002', mxName: 'FI to FI Payment Status Report',
-      role: 'Real-time acceptance, rejection, or pending status reporting',
-      schemes: 'CBPR+, CHAPS, Fedwire, TARGET2, EURO1, Step1'
-    },
-    {
-      mt: 'MT192 / 292', mtName: 'Request for Cancellation',
-      mx: 'camt.056', mxName: 'FI to FI Payment Cancellation Request',
-      role: 'Exception handling & recall workflow across clearing rails',
-      schemes: 'CBPR+, SEPA, TARGET2'
-    },
-    {
-      mt: 'PAIN INIT', mtName: 'Customer Initiation Batch',
-      mx: 'pain.001', mxName: 'Customer Credit Transfer Initiation',
-      role: 'Corporate-to-bank bulk/single payment initiation payload',
-      schemes: 'SEPA, Faster Payments, ACH/Batch'
-    },
-    {
-      mt: 'PAIN STAT', mtName: 'Customer Status Report',
-      mx: 'pain.002', mxName: 'Customer Payment Status Report',
-      role: 'End-to-end status confirmation back to initiating corporate',
-      schemes: 'SEPA, Faster Payments, ACH/Batch'
-    }
+  /* 5. Chapter I: Interactive Payment Lifecycle Wheel */
+  const stages = [
+    { num: '01', label: 'INITIATION', title: 'Initiation', desc: 'Validating corporate and bank payment initiation payloads (pain.001, MT103) for schema compliance, mandatory fields, and customer instructions.', chips: ['pain.001', 'MT103', 'Schema Check'] },
+    { num: '02', label: 'PROCESSING', title: 'Processing', desc: 'End-to-end validation of enrichment, sanctions routing, MT↔MX translation rules, and duplicate/format checks across concurrent scheme workstreams.', chips: ['MT↔MX Map', 'pain.002', 'Python Validator'] },
+    { num: '03', label: 'CLEARING', title: 'Clearing', desc: 'Testing RTGS and DNS clearing mechanisms across CHAPS, Fedwire, CHIPS, TARGET2, EURO1, Step1, SEPA, and MEPS with CBPR+ routing.', chips: ['RTGS', 'DNS', 'CBPR+'] },
+    { num: '04', label: 'SETTLEMENT', title: 'Settlement', desc: 'Verifying correspondent banking flows, Nostro and Vostro account movements, real-time pacs.002 statuses, and SWIFT GPI UETR tracking.', chips: ['Nostro / Vostro', 'pacs.002', 'UETR'] },
+    { num: '05', label: 'RECONCILE', title: 'Reconciliation', desc: 'Reconciling intraday debit/credit notifications (MT900/910, camt.054) and end-of-day statements (MT940/950, camt.053) plus camt.056 recalls.', chips: ['camt.053', 'camt.054', 'MT940 / MT950'] }
   ];
+  const wheelArc = document.getElementById('wheel-arc');
+  const wcActive = document.getElementById('wc-active');
+  const wcName = document.getElementById('wc-name');
+  const stageBadge = document.getElementById('stage-badge');
+  const stageTitle = document.getElementById('stage-title');
+  const stageDesc = document.getElementById('stage-desc');
+  const stageChips = document.getElementById('stage-chips');
 
-  const mtContainer = document.getElementById('mt-buttons');
-  const mxContainer = document.getElementById('mx-buttons');
-  const srcCode = document.getElementById('src-code');
-  const srcName = document.getElementById('src-name');
-  const tgtCode = document.getElementById('tgt-code');
-  const tgtName = document.getElementById('tgt-name');
-  const bridgeRole = document.getElementById('bridge-role');
-  const bridgeSchemes = document.getElementById('bridge-schemes');
-
-  function selectMapping(idx) {
-    const m = mappings[idx];
-    srcCode.textContent = m.mt;
-    srcName.textContent = m.mtName;
-    tgtCode.textContent = m.mx;
-    tgtName.textContent = m.mxName;
-    bridgeRole.textContent = m.role;
-    bridgeSchemes.textContent = m.schemes;
-
-    document.querySelectorAll('.msg-btn').forEach(btn => {
-      btn.classList.toggle('active', Number(btn.dataset.idx) === idx);
-    });
-  }
-
-  mappings.forEach((m, idx) => {
-    const b1 = document.createElement('button');
-    b1.className = 'msg-btn' + (idx === 0 ? ' active' : '');
-    b1.textContent = m.mt;
-    b1.dataset.idx = idx;
-    b1.addEventListener('click', () => selectMapping(idx));
-    mtContainer.appendChild(b1);
-
-    const b2 = document.createElement('button');
-    b2.className = 'msg-btn' + (idx === 0 ? ' active' : '');
-    b2.textContent = m.mx;
-    b2.dataset.idx = idx;
-    b2.addEventListener('click', () => selectMapping(idx));
-    mxContainer.appendChild(b2);
-  });
-
-  /* 9. Global Payment Schemes Matrix */
-  const schemes = [
-    { name: 'CHAPS', region: 'UK', type: 'High-Value RTGS • ISO 20022 Migration' },
-    { name: 'Faster Payments Service', region: 'UK', type: 'Low-Value / Instant Retail Clearing' },
-    { name: 'Fedwire', region: 'US', type: 'High-Value RTGS • Federal Reserve' },
-    { name: 'CHIPS', region: 'US', type: 'High-Value Clearing • DNS / Netting' },
-    { name: 'TARGET2', region: 'EU', type: 'Eurozone RTGS • Central Bank Settlement' },
-    { name: 'SEPA', region: 'EU', type: 'Pan-European Credit Transfer & Batch' },
-    { name: 'EURO1', region: 'EU', type: 'High-Value Pan-European DNS' },
-    { name: 'Step1', region: 'EU', type: 'Cross-Border Single Euro Payments' },
-    { name: 'MEPS', region: 'SG', type: 'Singapore RTGS • ISO 20022' },
-    { name: 'CBPR+', region: 'SG', type: 'Global Cross-Border Payments & Reporting+' },
-    { name: 'SWIFT GPI', region: 'SG', type: 'Global Payments Innovation • UETR Tracking' }
-  ];
-
-  const schemesGrid = document.getElementById('schemes-grid');
-  function renderSchemes(filter) {
-    schemesGrid.innerHTML = '';
-    schemes
-      .filter(s => filter === 'all' || s.region === filter)
-      .forEach(s => {
-        const card = document.createElement('article');
-        card.className = 'scheme-card';
-        card.innerHTML = `
-          <span class="scheme-region">${s.region === 'SG' ? 'SG / GLOBAL' : s.region}</span>
-          <h3 class="scheme-name">${s.name}</h3>
-          <p class="scheme-type">${s.type}</p>
-        `;
-        schemesGrid.appendChild(card);
-      });
-  }
-  renderSchemes('all');
-
-  document.querySelectorAll('.filter-btn').forEach(btn => {
+  document.querySelectorAll('.wheel-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      const idx = Number(btn.dataset.stage);
+      const s = stages[idx];
+      document.querySelectorAll('.wheel-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      renderSchemes(btn.dataset.filter);
+      wheelArc.style.transform = `rotate(${-90 + idx * 72}deg)`;
+      wcActive.textContent = s.num;
+      wcName.textContent = s.label;
+      stageBadge.textContent = `STAGE ${s.num} OF 05`;
+      stageTitle.textContent = s.title;
+      stageDesc.textContent = s.desc;
+      stageChips.innerHTML = s.chips.map(c => `<span>${c}</span>`).join('');
     });
   });
 
-  /* 10. Copy to Clipboard Toast */
-  const toast = document.getElementById('toast');
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 2200);
+  /* 6. Chapter II: Global Corridors Map & Sliding Tabs */
+  const schemeData = [
+    { hub: 'UK', name: 'CHAPS', desc: 'High-Value RTGS • ISO 20022 Migration' },
+    { hub: 'UK', name: 'Faster Payments Service', desc: 'Domestic Low-Value / Instant Rail' },
+    { hub: 'US', name: 'Fedwire', desc: 'US High-Value RTGS Settlement' },
+    { hub: 'US', name: 'CHIPS', desc: 'High-Value DNS Clearing House' },
+    { hub: 'EU', name: 'TARGET2', desc: 'Eurozone Central Bank RTGS' },
+    { hub: 'EU', name: 'SEPA', desc: 'Pan-European Credit Transfer & ACH' },
+    { hub: 'EU', name: 'EURO1', desc: 'Pan-European High-Value DNS' },
+    { hub: 'EU', name: 'Step1', desc: 'Single Euro Payment Clearing' },
+    { hub: 'SG', name: 'MEPS', desc: 'Singapore RTGS • ISO 20022' },
+    { hub: 'SG', name: 'CBPR+', desc: 'Cross-Border Payments & Reporting+' },
+    { hub: 'SG', name: 'SWIFT GPI', desc: 'UETR End-to-End Global Tracking' }
+  ];
+
+  const strip = document.getElementById('scheme-strip');
+  const hubTabs = [...document.querySelectorAll('.hub-tab')];
+  const slider = document.getElementById('hub-slider');
+  const arcs = [...document.querySelectorAll('.flow-arc')];
+  const pins = [...document.querySelectorAll('.hub-pin')];
+
+  function moveSlider(activeBtn) {
+    const parent = activeBtn.parentElement.getBoundingClientRect();
+    const r = activeBtn.getBoundingClientRect();
+    slider.style.width = `${r.width}px`;
+    slider.style.transform = `translateX(${r.left - parent.left - 5}px)`;
   }
 
-  document.querySelectorAll('[data-copy]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const val = btn.dataset.copy;
-      try {
-        await navigator.clipboard.writeText(val);
-        showToast(`Copied: ${val}`);
-      } catch {
-        showToast(`Value: ${val}`);
+  function setHub(hub) {
+    const btn = hubTabs.find(b => b.dataset.hub === hub);
+    hubTabs.forEach(b => b.classList.toggle('active', b === btn));
+    if (btn) moveSlider(btn);
+
+    arcs.forEach(a => {
+      const match = hub === 'ALL' || a.dataset.corridor.includes(hub);
+      a.classList.toggle('hot', hub !== 'ALL' && match);
+      a.classList.toggle('dim', hub !== 'ALL' && !match);
+    });
+    pins.forEach(p => p.classList.toggle('active', hub !== 'ALL' && p.dataset.pin === hub));
+
+    strip.innerHTML = schemeData
+      .filter(s => hub === 'ALL' || s.hub === hub)
+      .map(s => `<article class="scheme-tile"><span>${s.hub === 'SG' ? 'SG & GLOBAL' : s.hub}</span><h3>${s.name}</h3><p>${s.desc}</p></article>`)
+      .join('');
+  }
+
+  hubTabs.forEach(b => b.addEventListener('click', () => setHub(b.dataset.hub)));
+  pins.forEach(p => p.addEventListener('click', () => setHub(p.dataset.pin)));
+  window.addEventListener('resize', () => {
+    const active = document.querySelector('.hub-tab.active');
+    if (active) moveSlider(active);
+  });
+  setTimeout(() => setHub('ALL'), 60);
+
+  /* 7. Chapter III: MT & MX Coexistence Studio + Animated Stepper */
+  const pairs = [
+    { mt: 'MT103', mtCat: 'CAT 1', mtT: 'Single Customer Credit Transfer', mtD: 'Legacy customer-originated cross-border credit transfer format.', mx: 'pacs.008', mxT: 'FI to FI Customer Credit Transfer', mxD: 'Structured ISO 20022 XML credit transfer validated across CBPR+, CHAPS, Fedwire, CHIPS, TARGET2, EURO1, and MEPS.' },
+    { mt: 'MT202', mtCat: 'CAT 2', mtT: 'General Financial Institution Transfer', mtD: 'Interbank treasury & liquidity instruction between institutions.', mx: 'pacs.009', mxT: 'Financial Institution Credit Transfer', mxD: 'Modern bank-to-bank settlement instruction with structured party identifiers.' },
+    { mt: 'MT202 COV', mtCat: 'CAT 2', mtT: 'Cover Payment Transfer', mtD: 'Correspondent banking cover payment paired with underlying customer transfer.', mx: 'pacs.009', mxT: 'FI Credit Transfer (COV)', mxD: 'Coexistence mapping verified with CBPR+ and SWIFT GPI UETR continuity.' },
+    { mt: 'MT900', mtCat: 'CAT 9', mtT: 'Confirmation of Debit', mtD: 'Debit advice sent to Nostro/Vostro account owner.', mx: 'camt.054', mxT: 'Bank to Customer Debit/Credit Notification', mxD: 'Real-time intraday debit notification supporting reconciliation.' },
+    { mt: 'MT910', mtCat: 'CAT 9', mtT: 'Confirmation of Credit', mtD: 'Credit advice confirming incoming liquidity.', mx: 'camt.054', mxT: 'Bank to Customer Debit/Credit Notification', mxD: 'Real-time intraday credit notification across clearing rails.' },
+    { mt: 'MT940', mtCat: 'CAT 9', mtT: 'Customer Statement Message', mtD: 'End-of-day account balance & transaction statement.', mx: 'camt.053', mxT: 'Bank to Customer Statement', mxD: 'Structured ISO 20022 statement verified for zero-regression reconciliation.' },
+    { mt: 'MT950', mtCat: 'CAT 9', mtT: 'Statement Message', mtD: 'Interbank Nostro/Vostro statement report.', mx: 'camt.053', mxT: 'Bank to Customer Statement', mxD: 'Rich XML statement supporting automated balance checks.' },
+    { mt: 'Status', mtCat: 'ACK', mtT: 'Payment Status Feedback', mtD: 'Acceptance or rejection feedback from network.', mx: 'pacs.002', mxT: 'FI to FI Payment Status Report', mxD: 'End-to-end payment status validation across RTGS and DNS schemes.' },
+    { mt: 'Recall', mtCat: 'EXC', mtT: 'Cancellation / Recall Request', mtD: 'Exception request to cancel an executed instruction.', mx: 'camt.056', mxT: 'FI to FI Payment Cancellation Request', mxD: 'Validated exception & cancellation workflow across coexistence rails.' },
+    { mt: 'Batch Init', mtCat: 'PAIN', mtT: 'Customer Payment Initiation', mtD: 'Single or batch corporate initiation instruction.', mx: 'pain.001', mxT: 'Customer Credit Transfer Initiation', mxD: 'Validated initiation XML for SEPA, Faster Payments, and ACH/Batch flows.' },
+    { mt: 'Batch Stat', mtCat: 'PAIN', mtT: 'Customer Status Confirmation', mtD: 'Feedback sent back to initiating corporate.', mx: 'pain.002', mxT: 'Customer Payment Status Report', mxD: 'Confirms acceptance, processing, or rejection status end to end.' }
+  ];
+
+  const deck = document.getElementById('spec-deck');
+  const mtCode = document.getElementById('mt-code');
+  const mtCat = document.getElementById('mt-cat');
+  const mtTitle = document.getElementById('mt-title');
+  const mtDesc = document.getElementById('mt-desc');
+  const mxCode = document.getElementById('mx-code');
+  const mxTitle = document.getElementById('mx-title');
+  const mxDesc = document.getElementById('mx-desc');
+  const sheetMT = document.querySelector('.sheet-mt');
+  const sheetMX = document.querySelector('.sheet-mx');
+
+  let activePair = 0;
+  function selectPair(i) {
+    activePair = i;
+    const p = pairs[i];
+    sheetMT.classList.add('swap'); sheetMX.classList.add('swap');
+    setTimeout(() => {
+      mtCode.textContent = p.mt; mtCat.textContent = p.mtCat; mtTitle.textContent = p.mtT; mtDesc.textContent = p.mtD;
+      mxCode.textContent = p.mx; mxTitle.textContent = p.mxT; mxDesc.textContent = p.mxD;
+      sheetMT.classList.remove('swap'); sheetMX.classList.remove('swap');
+    }, 150);
+    deck.querySelectorAll('.spec-pill').forEach((el, idx) => el.classList.toggle('active', idx === i));
+  }
+
+  pairs.forEach((p, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'spec-pill' + (idx === 0 ? ' active' : '');
+    b.textContent = `${p.mt} ↔ ${p.mx}`;
+    b.addEventListener('click', () => selectPair(idx));
+    deck.appendChild(b);
+  });
+
+  // Pipeline playback
+  const pipeSteps = [...document.querySelectorAll('.pipe-step')];
+  const pipeFill = document.getElementById('pipe-fill');
+  const pipeLog = document.getElementById('pipe-log');
+  const runBtn = document.getElementById('run-sim');
+  let simTimer = null;
+
+  runBtn.addEventListener('click', () => {
+    if (simTimer) clearInterval(simTimer);
+    const p = pairs[activePair];
+    const logs = [
+      `[1/5] Parsed ${p.mt} / ${p.mx} payload via Python test data generator.`,
+      `[2/5] Schema & business-rule validation passed for ${p.mx}.`,
+      `[3/5] Bidirectional MT↔MX coexistence mapping verified.`,
+      `[4/5] Routing confirmed with CBPR+ SWIFT GPI UETR tracking.`,
+      `[5/5] Evidence pack generated in Jira — zero regression impact.`
+    ];
+    pipeSteps.forEach(s => s.classList.remove('active', 'done'));
+    pipeFill.style.width = '0%';
+    let idx = 0;
+
+    function tick() {
+      pipeSteps.forEach((s, i) => {
+        s.classList.toggle('done', i < idx);
+        s.classList.toggle('active', i === idx);
+      });
+      pipeFill.style.width = `${(idx / 4) * 100}%`;
+      pipeLog.textContent = logs[idx];
+      if (idx === 4) {
+        setTimeout(() => pipeSteps[4].classList.add('done'), 450);
+        clearInterval(simTimer);
+        simTimer = null;
       }
+      idx++;
+    }
+    tick();
+    simTimer = setInterval(tick, 750);
+  });
+
+  /* 8. Chapter IV: Accordion Ledger */
+  document.querySelectorAll('.acc-head').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const row = btn.parentElement;
+      const isOpen = row.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen);
+    });
+  });
+
+  /* 9. Chapter V: Technical Index Spring Tabs */
+  const skillCatalog = {
+    iso: ['pacs.008', 'pacs.009', 'pacs.002', 'camt.053', 'camt.054', 'camt.056', 'pain.001', 'pain.002'],
+    swift: ['MT103', 'MT202', 'MT202 COV', 'MT900', 'MT910', 'MT940', 'MT950'],
+    types: ['Domestic', 'Cross-Border', 'High-Value (RTGS)', 'Low-Value (ACH/Batch)', 'International Payment Flows'],
+    domain: ['Payment Transaction Lifecycle', 'Clearing & Settlement Mechanisms', 'Correspondent Banking', 'Nostro & Vostro Accounts', 'Payment Processing & Settlement'],
+    testing: ['Functional Testing', 'Integration Testing', 'Regression Testing', 'End-to-End Testing', 'Coexistence Testing (MT to MX)', 'Test Scope Definition', 'Test Case Design', 'Defect Tracking', 'Test Evidencing', 'Traceability Matrix'],
+    tools: ['Python', 'Jira', 'IntelliJ IDEA', 'GitLab', 'MS Excel', 'STLC', 'SDLC', 'Agile', 'Scrum']
+  };
+  const stage = document.getElementById('skill-stage');
+  function renderSkills(cat) {
+    stage.innerHTML = skillCatalog[cat]
+      .map((item, i) => `<span class="skill-chip" style="animation-delay:${i * 45}ms">${item}</span>`)
+      .join('');
+  }
+  renderSkills('iso');
+  document.querySelectorAll('.s-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.s-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSkills(btn.dataset.cat);
+    });
+  });
+
+  /* 10. Copy to Clipboard Banner */
+  const banner = document.getElementById('copy-banner');
+  let toastT;
+  document.querySelectorAll('[data-copy]').forEach(el => {
+    el.addEventListener('click', async () => {
+      const val = el.dataset.copy;
+      try { await navigator.clipboard.writeText(val); } catch {}
+      banner.textContent = `Copied ${val}`;
+      banner.classList.add('show');
+      clearTimeout(toastT);
+      toastT = setTimeout(() => banner.classList.remove('show'), 2200);
     });
   });
 })();
